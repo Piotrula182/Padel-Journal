@@ -48,6 +48,8 @@ export function MatchForm({
   const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  // Klucz idempotencji: ten sam przy ponownej próbie po błędzie, nowy po udanym zapisie.
+  const [clientId, setClientId] = useState(() => crypto.randomUUID());
 
   function setSlot(i: number, patch: Partial<Slot>) {
     setSlots((s) => s.map((x, j) => (j === i ? { ...x, ...patch } : x)));
@@ -55,16 +57,20 @@ export function MatchForm({
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (scoring === "sets" && sets.some(([a, b]) => (a === "") !== (b === ""))) {
+      setError("Uzupełnij oba wyniki w każdym wpisanym secie.");
+      return;
+    }
     const filledSets = sets.filter(([a, b]) => a !== "" && b !== "").map(([a, b]) => ({ a: +a, b: +b }));
     const body: MatchIn = {
-      id: crypto.randomUUID(), // powtórzone wysłanie nie zdubluje meczu
+      id: clientId, // powtórzone wysłanie nie zdubluje meczu
       played_at: new Date(playedAt).toISOString(),
       scoring,
       sets: scoring === "sets" ? filledSets : null,
       points_a: scoring === "points" ? +points[0] : null,
       points_b: scoring === "points" ? +points[1] : null,
       tournament_id: tournamentId || null,
-      round_no: roundNo ? +roundNo : null,
+      round_no: tournamentId && roundNo ? +roundNo : null,
       notes: notes || null,
       players: slots.map((s, i) => ({
         player_id: s.playerId,
@@ -76,6 +82,7 @@ export function MatchForm({
     try {
       await api("/matches", { method: "POST", body: JSON.stringify(body) });
       setError(null);
+      setClientId(crypto.randomUUID());
       setSets([
         ["", ""],
         ["", ""],

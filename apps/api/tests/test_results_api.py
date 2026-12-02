@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session, sessionmaker
 
 from padel_api.auth import get_current_user
-from padel_api.models import User
+from padel_api.models import Player, User
 
 
 @pytest.fixture
@@ -186,3 +186,17 @@ def test_americano_tournament_standings(client: TestClient, as_user: dict[str, U
     assert client.delete(f"/tournaments/{t['id']}").status_code == 204
     assert client.get("/matches").json() == []
     assert client.delete(f"/players/{a}").status_code == 204
+
+
+def test_self_player_name_avoids_existing_player(
+    client: TestClient,
+    as_user: dict[str, User],
+    session_factory: sessionmaker[Session],
+    users: tuple[User, User],
+) -> None:
+
+    with session_factory() as s:
+        s.add(Player(user_id=users[0].id, name="Piotr"))
+        s.commit()
+    players = client.get("/players").json()
+    assert next(p["name"] for p in players if p["is_self"]) == "Piotr (2)"

@@ -23,13 +23,14 @@ export function TournamentsPanel({
   const [format, setFormat] = useState<Tournament["format"]>("americano");
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [error, setError] = useState<string | null>(null);
+  const [clientId, setClientId] = useState(() => crypto.randomUUID());
   const [openId, setOpenId] = useState<string | null>(null);
   const detail = useApi<TournamentDetail>(openId ? `/tournaments/${openId}` : null);
 
   async function add(e: FormEvent) {
     e.preventDefault();
     const body: TournamentIn = {
-      id: crypto.randomUUID(),
+      id: clientId,
       name,
       format,
       played_at: new Date(`${date}T12:00:00`).toISOString(),
@@ -38,6 +39,7 @@ export function TournamentsPanel({
       await api("/tournaments", { method: "POST", body: JSON.stringify(body) });
       setName("");
       setError(null);
+      setClientId(crypto.randomUUID());
       onChange();
     } catch (err) {
       setError(errorMessage(err));

@@ -23,7 +23,7 @@ export function ResultsView() {
   const [tab, setTab] = useState<TabId>("matches");
   const players = useApi<Player[]>("/players");
   const tournaments = useApi<Tournament[]>("/tournaments");
-  const matches = useApi<Match[]>("/matches");
+  const matches = useApi<Match[]>("/matches?limit=500");
 
   const error = players.error ?? tournaments.error ?? matches.error;
   if (error) return <p className="text-red-600">{error}</p>;
@@ -56,8 +56,8 @@ export function ResultsView() {
           <MatchList matches={matches.data} players={players.data} onChange={matches.reload} />
         </div>
       )}
-      {tab === "stats" && <StatsPanel key={matches.data.length} players={players.data} />}
-      {tab === "pairs" && <PairsPanel key={matches.data.length} />}
+      {tab === "stats" && <StatsPanel key={matches.version} players={players.data} />}
+      {tab === "pairs" && <PairsPanel key={matches.version} />}
       {tab === "tournaments" && (
         <TournamentsPanel tournaments={tournaments.data} onChange={tournaments.reload} />
       )}

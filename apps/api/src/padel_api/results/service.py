@@ -9,6 +9,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime
 
 from sqlalchemy import Select, exists, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from padel_api.models import Match, MatchPlayer, MatchScoring, Player, Tournament, User
@@ -28,6 +29,14 @@ class ConflictError(Exception):
         self.detail = detail
 
 
+def _commit_or_conflict(session: Session, detail: str) -> None:
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback()
+        raise ConflictError(detail) from None
+
+
 class InvalidReferenceError(Exception):
     def __init__(self, detail: str) -> None:
         super().__init__(detail)
@@ -37,15 +46,27 @@ class InvalidReferenceError(Exception):
 # --- Gracze ---
 
 
+def _self_player(session: Session, user_id: uuid.UUID) -> Player | None:
+    return session.scalar(select(Player).where(Player.user_id == user_id, Player.is_self))
+
+
 def ensure_self_player(session: Session, user: User) -> Player:
-    player = session.scalar(select(Player).where(Player.user_id == user.id, Player.is_self))
-    if player is None:
-        name = (user.name or DEFAULT_SELF_NAME).strip()[:100] or DEFAULT_SELF_NAME
-        if _name_taken(session, user.id, name):
-            name = DEFAULT_SELF_NAME if name != DEFAULT_SELF_NAME else f"{DEFAULT_SELF_NAME} (ja)"
-        player = Player(user_id=user.id, name=name, is_self=True)
-        session.add(player)
+    player = _self_player(session, user.id)
+    if player is not None:
+        return player
+    base = (user.name or DEFAULT_SELF_NAME).strip()[:90] or DEFAULT_SELF_NAME
+    name, n = base, 1
+    while _name_taken(session, user.id, name):
+        n += 1
+        name = f"{base} ({n})"
+    session.add(Player(user_id=user.id, name=name, is_self=True))
+    try:
         session.commit()
+    except IntegrityError:
+        session.rollback()  # równoległe żądanie utworzyło go pierwsze
+    player = _self_player(session, user.id)
+    if player is None:
+        raise ConflictError("self_player_conflict")
     return player
 
 
@@ -75,7 +96,7 @@ def create_player(session: Session, user: User, data: s.PlayerIn) -> Player:
         raise ConflictError("player_name_taken")
     player = Player(user_id=user.id, name=data.name)
     session.add(player)
-    session.commit()
+    _commit_or_conflict(session, "player_name_taken")
     return player
 
 
@@ -84,7 +105,7 @@ def rename_player(session: Session, user: User, player_id: uuid.UUID, data: s.Pl
     if _name_taken(session, user.id, data.name, exclude=player.id):
         raise ConflictError("player_name_taken")
     player.name = data.name
-    session.commit()
+    _commit_or_conflict(session, "player_name_taken")
     return player
 
 
@@ -99,6 +120,16 @@ def delete_player(session: Session, user: User, player_id: uuid.UUID) -> None:
 
 
 # --- Turnieje ---
+
+
+def _existing[T: (Match, Tournament)](
+    session: Session, model: type[T], obj_id: uuid.UUID, user_id: uuid.UUID
+) -> T | None:
+    """Rekord o ID podanym przez klienta (idempotentny POST). Cudze ID = konflikt, bez ujawniania danych."""
+    obj = session.get(model, obj_id)
+    if obj is not None and obj.user_id != user_id:
+        raise ConflictError("id_taken")
+    return obj
 
 
 def list_tournaments(session: Session, user: User) -> Sequence[Tournament]:
@@ -118,18 +149,20 @@ def get_tournament(session: Session, user_id: uuid.UUID, tournament_id: uuid.UUI
 
 def create_tournament(session: Session, user: User, data: s.TournamentIn) -> tuple[Tournament, bool]:
     """Zwraca (turniej, czy_utworzony). Powtórzony POST z tym samym `id` zwraca istniejący."""
-    if data.id is not None:
-        existing = session.get(Tournament, data.id)
-        if existing is not None:
-            if existing.user_id != user.id:
-                raise ConflictError("id_taken")
-            return existing, False
+    if data.id is not None and (existing := _existing(session, Tournament, data.id, user.id)):
+        return existing, False
     fields = data.model_dump(exclude={"id"})
     t = Tournament(user_id=user.id, **fields)
     if data.id is not None:
         t.id = data.id
     session.add(t)
-    session.commit()
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback()  # równoległy POST z tym samym id zapisał go pierwszy
+        if data.id is not None and (existing := _existing(session, Tournament, data.id, user.id)):
+            return existing, False
+        raise
     return t, True
 
 
@@ -201,19 +234,21 @@ def get_match(session: Session, user_id: uuid.UUID, match_id: uuid.UUID) -> Matc
 
 def create_match(session: Session, user: User, data: s.MatchIn) -> tuple[Match, bool]:
     """Zwraca (mecz, czy_utworzony). Powtórzony POST z tym samym `id` zwraca istniejący."""
-    if data.id is not None:
-        existing = session.get(Match, data.id)
-        if existing is not None:
-            if existing.user_id != user.id:
-                raise ConflictError("id_taken")
-            return existing, False
+    if data.id is not None and (existing := _existing(session, Match, data.id, user.id)):
+        return existing, False
     _check_refs(session, user.id, data)
     m = Match(user_id=user.id)
     if data.id is not None:
         m.id = data.id
     _apply(m, data)
     session.add(m)
-    session.commit()
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback()  # równoległy POST z tym samym id zapisał go pierwszy
+        if data.id is not None and (existing := _existing(session, Match, data.id, user.id)):
+            return existing, False
+        raise
     return m, True
 
 

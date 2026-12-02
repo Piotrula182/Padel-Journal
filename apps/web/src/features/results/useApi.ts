@@ -9,6 +9,13 @@ export function useApi<T>(path: string | null) {
   const [error, setError] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
 
+  // Nowa ścieżka (inny gracz/turniej): nie pokazuj starych liczb pod nowym wyborem.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: celowo reaguje tylko na zmianę path
+  useEffect(() => {
+    setData(null);
+    setError(null);
+  }, [path]);
+
   useEffect(() => {
     if (path === null) return;
     let active = true;
@@ -30,7 +37,7 @@ export function useApi<T>(path: string | null) {
   }, [path, version]);
 
   const reload = useCallback(() => setVersion((v) => v + 1), []);
-  return { data, error, reload };
+  return { data, error, reload, version };
 }
 
 const MESSAGES: Record<string, string> = {
