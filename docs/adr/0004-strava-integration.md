@@ -1,4 +1,4 @@
-# 0003. Integracja ze Stravą: import gier padla do własnej bazy
+# 0004. Integracja ze Stravą: import gier padla do własnej bazy
 
 Data: 2026-12-02 · Status: proponowane
 

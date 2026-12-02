@@ -39,7 +39,7 @@ i usuwanie oryginałów po analizie (zostają highlighty).
 ## Strava
 
 Import gier padla ze Stravy (OAuth, `strava_connections` + `strava_activities`), dashboard liczony z naszej bazy.
-Szczegóły i ograniczenia API: `docs/adr/0003-strava-integration.md`, konfiguracja: `docs/strava-setup.md`.
+Szczegóły i ograniczenia API: `docs/adr/0004-strava-integration.md`, konfiguracja: `docs/strava-setup.md`.
 
 ## Status
 
