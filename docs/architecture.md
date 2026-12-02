@@ -36,6 +36,11 @@ i usuwanie oryginałów po analizie (zostają highlighty).
 3. Job „import wyników”: `fetch_result()` → walidacja Pydantic → `highlights`, `match_stats` → `completed`.
 4. Fallback: cykliczny job odpytuje `get_status()` dla zawieszonych jobów.
 
+## Strava
+
+Import gier padla ze Stravy (OAuth, `strava_connections` + `strava_activities`), dashboard liczony z naszej bazy.
+Szczegóły i ograniczenia API: `docs/adr/0003-strava-integration.md`, konfiguracja: `docs/strava-setup.md`.
+
 ## Status
 
 Zrobione: modele i pierwsza migracja, klient R2, kontrakt analizy z adapterem `mock`, webhook, CI.
