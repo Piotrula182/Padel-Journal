@@ -41,7 +41,7 @@ i usuwanie oryginałów po analizie (zostają highlighty).
 Gracze bez kont (`players`, prywatna lista użytkownika), mecze (`matches` + `match_players` z drużyną
 i stroną kortu), turnieje americano (`tournaments`). Statystyki (`/stats/player`, `/stats/pairs`,
 `/stats/leaderboard`, tabela w `/tournaments/{id}`) to deterministyczne zliczenia z liczbą meczów,
-95% przedziałem Wilsona i flagą małej próby. Szczegóły: ADR 0003.
+95% przedziałem Wilsona i flagą małej próby. Szczegóły: ADR 0005.
 
 ## Strava
 

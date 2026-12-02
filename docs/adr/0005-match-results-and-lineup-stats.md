@@ -1,4 +1,4 @@
-# 0003. Wyniki meczów i statystyki składów: tylko deterministyczne zliczenia
+# 0005. Wyniki meczów i statystyki składów: tylko deterministyczne zliczenia
 
 Data: 2026-12-02 · Status: zaproponowane
 
