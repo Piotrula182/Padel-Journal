@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     web_url: str = "http://localhost:3000"
     api_url: str = "http://localhost:8000"
 
+    # Tylko lokalnie: wszystkie żądania jako ten użytkownik, dopóki nie ma logowania (padel_api.auth).
+    dev_user_email: str | None = None
+
 
 @lru_cache
 def get_settings() -> Settings:

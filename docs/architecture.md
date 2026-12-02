@@ -36,6 +36,13 @@ i usuwanie oryginałów po analizie (zostają highlighty).
 3. Job „import wyników”: `fetch_result()` → walidacja Pydantic → `highlights`, `match_stats` → `completed`.
 4. Fallback: cykliczny job odpytuje `get_status()` dla zawieszonych jobów.
 
+## Wyniki i składy
+
+Gracze bez kont (`players`, prywatna lista użytkownika), mecze (`matches` + `match_players` z drużyną
+i stroną kortu), turnieje americano (`tournaments`). Statystyki (`/stats/player`, `/stats/pairs`,
+`/stats/leaderboard`, tabela w `/tournaments/{id}`) to deterministyczne zliczenia z liczbą meczów,
+95% przedziałem Wilsona i flagą małej próby. Szczegóły: ADR 0003.
+
 ## Status
 
 Zrobione: modele i pierwsza migracja, klient R2, kontrakt analizy z adapterem `mock`, webhook, CI.
