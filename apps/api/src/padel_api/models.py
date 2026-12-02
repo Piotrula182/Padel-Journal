@@ -53,6 +53,10 @@ def _enum(cls: type[enum.Enum], name: str) -> Enum:
     return Enum(cls, name=name, values_callable=lambda e: [m.value for m in e])
 
 
+# Domyślny limit miejsca na nagrania (decyzja Piotra 2026-12-02: 5 GB; darmowy próg R2 to 10 GB łącznie).
+DEFAULT_STORAGE_QUOTA_BYTES = 5 * 1024**3
+
+
 class User(TimestampMixin, Base):
     """Użytkownik. Pola logowania (hasło/OAuth) dojdą razem z modułem auth."""
 
@@ -63,7 +67,7 @@ class User(TimestampMixin, Base):
     name: Mapped[str | None] = mapped_column(String(200))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     # Limit miejsca na nagrania (darmowa aplikacja dla wielu osób)
-    storage_quota_bytes: Mapped[int] = mapped_column(BigInteger, default=20 * 1024**3)
+    storage_quota_bytes: Mapped[int] = mapped_column(BigInteger, default=DEFAULT_STORAGE_QUOTA_BYTES)
 
 
 class JournalEntryType(enum.StrEnum):
