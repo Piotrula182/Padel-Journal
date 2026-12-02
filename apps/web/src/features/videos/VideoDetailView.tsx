@@ -90,19 +90,19 @@ export function VideoDetailView({ videoId }: { videoId: string }) {
   if (error) {
     return (
       <div>
-        <p className="text-red-600">{error}</p>
+        <p className="text-danger">{error}</p>
         <Link href="/videos" className="mt-2 inline-block text-sm hover:underline">
           ← Wróć do nagrań
         </Link>
       </div>
     );
   }
-  if (!video) return <p className="text-neutral-500">Ładowanie…</p>;
+  if (!video) return <p className="text-muted">Ładowanie…</p>;
 
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/videos" className="text-sm text-neutral-600 hover:underline">
+        <Link href="/videos" className="text-sm text-muted hover:underline">
           ← Nagrania
         </Link>
         {titleDraft === null ? (
@@ -111,7 +111,7 @@ export function VideoDetailView({ videoId }: { videoId: string }) {
             <button
               type="button"
               onClick={() => setTitleDraft(video.title ?? "")}
-              className="text-sm text-neutral-500 hover:underline"
+              className="text-sm text-muted hover:underline"
             >
               Zmień nazwę
             </button>
@@ -122,9 +122,9 @@ export function VideoDetailView({ videoId }: { videoId: string }) {
               value={titleDraft}
               maxLength={200}
               onChange={(e) => setTitleDraft(e.target.value)}
-              className="rounded-md border border-neutral-300 px-3 py-1.5"
+              className="field"
             />
-            <button type="button" onClick={saveTitle} className="rounded-md bg-emerald-700 px-3 text-white">
+            <button type="button" onClick={saveTitle} className="btn btn-primary">
               Zapisz
             </button>
             <button type="button" onClick={() => setTitleDraft(null)} className="px-3">
@@ -132,7 +132,7 @@ export function VideoDetailView({ videoId }: { videoId: string }) {
             </button>
           </div>
         )}
-        <p className="mt-1 text-sm text-neutral-600">
+        <p className="mt-1 text-sm text-muted">
           {formatDate(video.created_at)} · {formatBytes(video.size_bytes)}
         </p>
       </div>
@@ -151,7 +151,7 @@ export function VideoDetailView({ videoId }: { videoId: string }) {
               className="aspect-video w-full rounded-xl bg-black"
             />
           ) : (
-            <p className="text-neutral-500">Nagranie nie jest jeszcze dostępne do odtwarzania.</p>
+            <p className="text-muted">Nagranie nie jest jeszcze dostępne do odtwarzania.</p>
           )}
           <section>
             <h2 className="mb-2 font-medium">Analiza</h2>
@@ -161,11 +161,11 @@ export function VideoDetailView({ videoId }: { videoId: string }) {
         <NotesPanel videoId={videoId} notes={notes} currentMs={currentMs} onSeek={seek} onChange={setNotes} />
       </div>
 
-      <div className="border-t border-neutral-200 pt-4 text-sm">
+      <div className="border-t border-line pt-4 text-sm">
         {confirmDelete ? (
           <span className="flex items-center gap-3">
             Usunąć nagranie razem z notatkami i analizą? Tego nie da się cofnąć.
-            <button type="button" onClick={remove} className="font-medium text-red-600">
+            <button type="button" onClick={remove} className="font-medium text-danger">
               Usuń na zawsze
             </button>
             <button type="button" onClick={() => setConfirmDelete(false)}>
@@ -176,7 +176,7 @@ export function VideoDetailView({ videoId }: { videoId: string }) {
           <button
             type="button"
             onClick={() => setConfirmDelete(true)}
-            className="text-red-600 hover:underline"
+            className="text-danger hover:underline"
           >
             Usuń nagranie
           </button>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { NavLinks } from "@/components/NavLinks";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,15 +12,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pl">
-      <body className="min-h-dvh bg-neutral-50 text-neutral-900 antialiased">
-        <header className="border-b border-neutral-200 bg-white">
-          <nav className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3 text-sm">
-            <Link href="/" className="font-semibold">
+      <body className="min-h-dvh bg-bg text-fg antialiased">
+        <header className="sticky top-0 z-20 border-b bg-surface/90 backdrop-blur">
+          <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 text-sm">
+            <Link href="/" className="flex items-center gap-2 font-semibold">
+              <span aria-hidden="true" className="size-3 rounded-full bg-accent" />
               Padel Journal
             </Link>
-            <Link href="/videos" className="text-neutral-700 hover:text-neutral-900">
-              Nagrania
-            </Link>
+            <NavLinks />
           </nav>
         </header>
         {children}

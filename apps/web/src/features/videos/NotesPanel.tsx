@@ -87,46 +87,42 @@ export function NotesPanel({ videoId, notes, currentMs, onSeek, onChange }: Prop
           maxLength={5000}
           rows={3}
           placeholder="Co warto zapamiętać? np. za późno wychodzę do siatki po lobie"
-          className="block w-full rounded-md border border-neutral-300 px-3 py-2 text-sm"
+          className="field block w-full text-sm"
         />
         <div className="flex items-center justify-between gap-2">
-          <label className="flex items-center gap-2 text-sm text-neutral-700">
+          <label className="flex items-center gap-2 text-sm text-muted">
             <input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} />
             Przypnij do momentu {formatPosition(currentMs)}
           </label>
-          <button
-            type="submit"
-            disabled={saving || !body.trim()}
-            className="rounded-md bg-emerald-700 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
-          >
+          <button type="submit" disabled={saving || !body.trim()} className="btn btn-primary">
             Dodaj notatkę
           </button>
         </div>
       </form>
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-2 text-sm text-danger">{error}</p>}
 
-      {notes.length === 0 && <p className="mt-4 text-sm text-neutral-500">Brak notatek do tego nagrania.</p>}
+      {notes.length === 0 && <p className="mt-4 text-sm text-muted">Brak notatek do tego nagrania.</p>}
       <ul className="mt-4 space-y-3">
         {notes.map((n) => (
-          <li key={n.id} className="rounded-lg border border-neutral-200 bg-white p-3 text-sm">
+          <li key={n.id} className="card p-3 text-sm">
             <div className="flex items-center justify-between gap-2">
               {n.position_ms !== null ? (
                 <button
                   type="button"
                   onClick={() => onSeek(n.position_ms ?? 0)}
-                  className="font-mono text-emerald-700 hover:underline"
+                  className="font-mono text-accent hover:underline"
                 >
                   {formatPosition(n.position_ms)}
                 </button>
               ) : (
-                <span className="text-neutral-500">Całe nagranie</span>
+                <span className="text-muted">Całe nagranie</span>
               )}
-              <div className="flex gap-3 text-neutral-500">
+              <div className="flex gap-3 text-muted">
                 <button type="button" onClick={() => setEditing({ id: n.id, body: n.body })}>
                   Edytuj
                 </button>
                 {confirmDelete === n.id ? (
-                  <button type="button" onClick={() => remove(n.id)} className="text-red-600">
+                  <button type="button" onClick={() => remove(n.id)} className="text-danger">
                     Na pewno usunąć?
                   </button>
                 ) : (
@@ -143,14 +139,10 @@ export function NotesPanel({ videoId, notes, currentMs, onSeek, onChange }: Prop
                   onChange={(e) => setEditing({ id: n.id, body: e.target.value })}
                   maxLength={5000}
                   rows={3}
-                  className="block w-full rounded-md border border-neutral-300 px-3 py-2"
+                  className="field block w-full"
                 />
                 <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={saveEdit}
-                    className="rounded-md bg-emerald-700 px-3 py-1 text-white"
-                  >
+                  <button type="button" onClick={saveEdit} className="btn btn-primary">
                     Zapisz
                   </button>
                   <button type="button" onClick={() => setEditing(null)} className="px-3 py-1">

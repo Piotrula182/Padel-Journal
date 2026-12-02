@@ -94,6 +94,10 @@ def test_rejects_non_video_and_too_large(client: TestClient) -> None:
     assert client.post("/videos/uploads", json=too_big).status_code == 422
 
 
+def test_default_quota_is_5_gb(client: TestClient) -> None:
+    assert client.get("/videos/quota").json()["quota_bytes"] == 5 * GB
+
+
 def test_quota(client: TestClient, session_factory: sessionmaker[Session]) -> None:
     client.get("/videos")  # tworzy użytkownika dev
     with session_factory() as s:

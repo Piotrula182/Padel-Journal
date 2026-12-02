@@ -21,9 +21,10 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 # JSONB w Postgresie, zwykły JSON w SQLite (testy).
 JsonType = JSON().with_variant(JSONB(), "postgresql")
@@ -52,6 +53,10 @@ def _enum(cls: type[enum.Enum], name: str) -> Enum:
     return Enum(cls, name=name, values_callable=lambda e: [m.value for m in e])
 
 
+# Domyślny limit miejsca na nagrania (decyzja Piotra 2026-12-02: 5 GB; darmowy próg R2 to 10 GB łącznie).
+DEFAULT_STORAGE_QUOTA_BYTES = 5 * 1024**3
+
+
 class User(TimestampMixin, Base):
     """Użytkownik. Pola logowania (hasło/OAuth) dojdą razem z modułem auth."""
 
@@ -62,7 +67,7 @@ class User(TimestampMixin, Base):
     name: Mapped[str | None] = mapped_column(String(200))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     # Limit miejsca na nagrania (darmowa aplikacja dla wielu osób)
-    storage_quota_bytes: Mapped[int] = mapped_column(BigInteger, default=20 * 1024**3)
+    storage_quota_bytes: Mapped[int] = mapped_column(BigInteger, default=DEFAULT_STORAGE_QUOTA_BYTES)
 
 
 class JournalEntryType(enum.StrEnum):
@@ -193,3 +198,145 @@ class WebhookEvent(Base):
     payload: Mapped[dict[str, Any]] = mapped_column(JsonType)
     received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+# --- Wyniki meczów i turniejów (analiza składów) ---
+# Gracze to lista prowadzona przez użytkownika; nie muszą mieć kont w aplikacji.
+
+
+class Player(TimestampMixin, Base):
+    __tablename__ = "players"
+    __table_args__ = (
+        UniqueConstraint("user_id", "name", name="uq_players_user_name"),
+        # Każdy użytkownik ma dokładnie jednego gracza „siebie” (domyślny obiekt statystyk).
+        Index(
+            "uq_players_user_self",
+            "user_id",
+            unique=True,
+            postgresql_where=text("is_self"),
+            sqlite_where=text("is_self"),
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(100))
+    is_self: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class TournamentFormat(enum.StrEnum):
+    AMERICANO = "americano"
+    MEXICANO = "mexicano"
+    OTHER = "other"
+
+
+class Tournament(TimestampMixin, Base):
+    __tablename__ = "tournaments"
+    __table_args__ = (Index("ix_tournaments_user_played", "user_id", "played_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    name: Mapped[str] = mapped_column(String(200))
+    format: Mapped[TournamentFormat] = mapped_column(_enum(TournamentFormat, "tournament_format"))
+    played_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    location: Mapped[str | None] = mapped_column(String(200))
+    points_per_match: Mapped[int | None] = mapped_column(SmallInteger)  # np. 24 lub 32 w americano
+    notes: Mapped[str | None] = mapped_column(Text)
+
+
+class MatchScoring(enum.StrEnum):
+    SETS = "sets"  # klasyczny mecz: sety i gemy
+    POINTS = "points"  # americano/mexicano: punkty w meczu
+
+
+class Match(TimestampMixin, Base):
+    __tablename__ = "matches"
+    __table_args__ = (Index("ix_matches_user_played", "user_id", "played_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    tournament_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("tournaments.id", ondelete="CASCADE"), index=True
+    )
+    played_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    scoring: Mapped[MatchScoring] = mapped_column(_enum(MatchScoring, "match_scoring"))
+    # scoring=sets: [{"a": 6, "b": 4}, ...]; scoring=points: points_a/points_b
+    sets: Mapped[list[dict[str, int]] | None] = mapped_column(JsonType)
+    points_a: Mapped[int | None] = mapped_column(SmallInteger)
+    points_b: Mapped[int | None] = mapped_column(SmallInteger)
+    round_no: Mapped[int | None] = mapped_column(SmallInteger)
+    location: Mapped[str | None] = mapped_column(String(200))
+    notes: Mapped[str | None] = mapped_column(Text)
+
+    players: Mapped[list["MatchPlayer"]] = relationship(
+        back_populates="match", cascade="all, delete-orphan", lazy="selectin"
+    )
+
+
+class Team(enum.StrEnum):
+    A = "a"
+    B = "b"
+
+
+class CourtSide(enum.StrEnum):
+    LEFT = "left"  # lewa strona (rewers dla praworęcznych)
+    RIGHT = "right"  # prawa strona (forhend)
+
+
+class MatchPlayer(Base):
+    __tablename__ = "match_players"
+    # Na jednej stronie kortu w danej drużynie stoi jedna osoba (NULL = strona nieznana).
+    __table_args__ = (UniqueConstraint("match_id", "team", "side", name="uq_match_players_team_side"),)
+
+    match_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("matches.id", ondelete="CASCADE"), primary_key=True
+    )
+    player_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("players.id", ondelete="RESTRICT"), primary_key=True, index=True
+    )
+    team: Mapped[Team] = mapped_column(_enum(Team, "match_team"))
+    side: Mapped[CourtSide | None] = mapped_column(_enum(CourtSide, "court_side"))
+
+    match: Mapped[Match] = relationship(back_populates="players")
+
+
+class StravaConnection(TimestampMixin, Base):
+    """Połączenie konta użytkownika ze Stravą (OAuth). Tokeny zaszyfrowane (Fernet, STRAVA_TOKEN_KEY)."""
+
+    __tablename__ = "strava_connections"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), unique=True)
+    athlete_id: Mapped[int] = mapped_column(BigInteger, unique=True)
+    athlete_name: Mapped[str | None] = mapped_column(String(200))
+    scope: Mapped[str] = mapped_column(String(200))
+    access_token_enc: Mapped[str] = mapped_column(Text)
+    refresh_token_enc: Mapped[str] = mapped_column(Text)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # Granica importu przyrostowego: start najnowszej zaimportowanej aktywności (parametr `after`)
+    synced_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class StravaActivity(TimestampMixin, Base):
+    """Gra padla zaimportowana ze Stravy. Widoczna tylko dla właściciela (umowa API Stravy)."""
+
+    __tablename__ = "strava_activities"
+    __table_args__ = (Index("ix_strava_activities_user_start", "user_id", "start_date"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    # Idempotentny import: jedna aktywność Stravy = jeden wiersz
+    strava_id: Mapped[int] = mapped_column(BigInteger, unique=True)
+    name: Mapped[str] = mapped_column(String(300))
+    sport_type: Mapped[str] = mapped_column(String(50))
+    start_date: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # Czas lokalny zawodnika bez strefy (tak zwraca Strava); po nim grupujemy miesiące
+    start_date_local: Mapped[datetime] = mapped_column(DateTime(timezone=False))
+    elapsed_time_s: Mapped[int] = mapped_column(Integer)
+    moving_time_s: Mapped[int] = mapped_column(Integer)
+    # Kalorie są tylko w szczegółach aktywności (osobne zapytanie), więc mogą dojść później
+    calories: Mapped[float | None] = mapped_column(Float)
+    average_heartrate: Mapped[float | None] = mapped_column(Float)
+    max_heartrate: Mapped[float | None] = mapped_column(Float)
+    details_fetched: Mapped[bool] = mapped_column(Boolean, default=False)

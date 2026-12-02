@@ -55,12 +55,12 @@ export function VideoLibrary() {
     <div className="space-y-6">
       {quota && <QuotaBar quota={quota} />}
       <UploadForm quota={quota} onUploaded={load} />
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
 
       {videos?.length === 0 && (
-        <p className="text-neutral-600">Nie masz jeszcze nagrań. Wgraj pierwszy mecz powyżej.</p>
+        <p className="text-muted">Nie masz jeszcze nagrań. Wgraj pierwszy mecz powyżej.</p>
       )}
-      <ul className="divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-white">
+      <ul className="card divide-y divide-line empty:hidden">
         {videos?.map((v) => (
           <li key={v.id} className="flex items-center justify-between gap-4 p-4">
             <div className="min-w-0">
@@ -69,21 +69,21 @@ export function VideoLibrary() {
                   {videoTitle(v)}
                 </Link>
               ) : (
-                <span className="font-medium text-neutral-500">{videoTitle(v)}</span>
+                <span className="font-medium text-muted">{videoTitle(v)}</span>
               )}
-              <p className="mt-0.5 text-sm text-neutral-600">
+              <p className="mt-0.5 text-sm text-muted">
                 {formatDate(v.created_at)} · {formatBytes(v.size_bytes)}
                 {v.notes_count > 0 && ` · notatki: ${v.notes_count}`}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-3 text-sm">
-              <span className="text-neutral-600">
+              <span className="text-muted">
                 {v.status === "uploaded" && v.analysis_status
                   ? ANALYSIS_STATUS_LABEL[v.analysis_status]
                   : VIDEO_STATUS_LABEL[v.status]}
               </span>
               {v.status !== "uploaded" && (
-                <button type="button" onClick={() => remove(v.id)} className="text-red-600 hover:underline">
+                <button type="button" onClick={() => remove(v.id)} className="text-danger hover:underline">
                   Usuń
                 </button>
               )}

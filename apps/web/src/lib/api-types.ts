@@ -146,6 +146,303 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/webhooks/strava": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Strava Webhook Verify
+         * @description Potwierdzenie subskrypcji webhooków Stravy (jednorazowo, przy jej zakładaniu).
+         */
+        get: operations["strava_webhook_verify_webhooks_strava_get"];
+        put?: never;
+        /**
+         * Strava Webhook
+         * @description Strava nie podpisuje webhooków: sprawdzamy id subskrypcji, a job i tak weryfikuje stan w API.
+         *
+         *     Strava oczekuje 200 w ciągu 2 sekund, więc tylko zapisujemy zdarzenie.
+         */
+        post: operations["strava_webhook_webhooks_strava_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/players": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Players */
+        get: operations["list_players_players_get"];
+        put?: never;
+        /** Create Player */
+        post: operations["create_player_players_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/players/{player_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Player */
+        delete: operations["delete_player_players__player_id__delete"];
+        options?: never;
+        head?: never;
+        /** Rename Player */
+        patch: operations["rename_player_players__player_id__patch"];
+        trace?: never;
+    };
+    "/tournaments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Tournaments */
+        get: operations["list_tournaments_tournaments_get"];
+        put?: never;
+        /** Create Tournament */
+        post: operations["create_tournament_tournaments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tournaments/{tournament_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Tournament */
+        get: operations["get_tournament_tournaments__tournament_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Tournament */
+        delete: operations["delete_tournament_tournaments__tournament_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/matches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Matches */
+        get: operations["list_matches_matches_get"];
+        put?: never;
+        /** Create Match */
+        post: operations["create_match_matches_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/matches/{match_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Match */
+        get: operations["get_match_matches__match_id__get"];
+        /** Replace Match */
+        put: operations["replace_match_matches__match_id__put"];
+        post?: never;
+        /** Delete Match */
+        delete: operations["delete_match_matches__match_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stats/player": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Player Stats
+         * @description Bilans gracza (`player_id`, domyślnie Ty) w podziale na stronę, partnera i rywali.
+         */
+        get: operations["player_stats_stats_player_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stats/pairs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Pairs Stats
+         * @description Bilans każdej pary i jej ustawień (kto po lewej, kto po prawej).
+         */
+        get: operations["pairs_stats_stats_pairs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stats/leaderboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Leaderboard */
+        get: operations["leaderboard_stats_leaderboard_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/strava/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Strava Status */
+        get: operations["strava_status_strava_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/strava/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Strava Connect
+         * @description Adres strony zgody w Stravie; frontend przekierowuje na niego przeglądarkę.
+         */
+        post: operations["strava_connect_strava_connect_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/strava/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Strava Sync */
+        post: operations["strava_sync_strava_sync_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/strava/connection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Strava Disconnect */
+        delete: operations["strava_disconnect_strava_connection_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/strava/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Strava Dashboard */
+        get: operations["strava_dashboard_strava_dashboard_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/strava/games": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Strava Games */
+        get: operations["strava_games_strava_games_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -188,6 +485,57 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /**
+         * CourtSide
+         * @enum {string}
+         */
+        CourtSide: "left" | "right";
+        /** Dashboard */
+        Dashboard: {
+            /** Year */
+            year: number;
+            /** Available Years */
+            available_years: number[];
+            totals: components["schemas"]["Totals"];
+            /** Months */
+            months: components["schemas"]["MonthSummary"][];
+            /** All Time Games */
+            all_time_games: number;
+            /** All Time Time S */
+            all_time_time_s: number;
+        };
+        /** GameOut */
+        GameOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Strava Id */
+            strava_id: number;
+            /** Name */
+            name: string;
+            /**
+             * Start Date Local
+             * Format: date-time
+             */
+            start_date_local: string;
+            /** Elapsed Time S */
+            elapsed_time_s: number;
+            /** Calories */
+            calories: number | null;
+            /** Average Heartrate */
+            average_heartrate: number | null;
+            /** Max Heartrate */
+            max_heartrate: number | null;
+        };
+        /** GamesPage */
+        GamesPage: {
+            /** Items */
+            items: components["schemas"]["GameOut"][];
+            /** Total */
+            total: number;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -210,6 +558,117 @@ export interface components {
             score: number | null;
             /** Is Favorite */
             is_favorite: boolean;
+        };
+        /** LeaderboardOut */
+        LeaderboardOut: {
+            /** Min Sample */
+            min_sample: number;
+            /** Rows */
+            rows: components["schemas"]["LeaderboardRowOut"][];
+        };
+        /** LeaderboardRowOut */
+        LeaderboardRowOut: {
+            player: components["schemas"]["PlayerRefOut"];
+            record: components["schemas"]["RecordOut"];
+        };
+        /** MatchIn */
+        MatchIn: {
+            /**
+             * Id
+             * @description Opcjonalne ID od klienta: powtórzony POST nie tworzy duplikatu.
+             */
+            id?: string | null;
+            /** Tournament Id */
+            tournament_id?: string | null;
+            /**
+             * Played At
+             * Format: date-time
+             */
+            played_at: string;
+            scoring: components["schemas"]["MatchScoring"];
+            /** Sets */
+            sets?: components["schemas"]["SetScore"][] | null;
+            /** Points A */
+            points_a?: number | null;
+            /** Points B */
+            points_b?: number | null;
+            /** Round No */
+            round_no?: number | null;
+            /** Location */
+            location?: string | null;
+            /** Notes */
+            notes?: string | null;
+            /** Players */
+            players: components["schemas"]["MatchPlayerIn"][];
+        };
+        /** MatchOut */
+        MatchOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Tournament Id */
+            tournament_id: string | null;
+            /**
+             * Played At
+             * Format: date-time
+             */
+            played_at: string;
+            scoring: components["schemas"]["MatchScoring"];
+            /** Sets */
+            sets: components["schemas"]["SetScore"][] | null;
+            /** Points A */
+            points_a: number | null;
+            /** Points B */
+            points_b: number | null;
+            /** Round No */
+            round_no: number | null;
+            /** Location */
+            location: string | null;
+            /** Notes */
+            notes: string | null;
+            /** Players */
+            players: components["schemas"]["MatchPlayerOut"][];
+            /** @description Zwycięska drużyna wyliczona z wyniku; null = remis. */
+            winner: components["schemas"]["Team"] | null;
+        };
+        /** MatchPlayerIn */
+        MatchPlayerIn: {
+            /**
+             * Player Id
+             * Format: uuid
+             */
+            player_id: string;
+            team: components["schemas"]["Team"];
+            /** @description Strona kortu; null = nie wiadomo. */
+            side?: components["schemas"]["CourtSide"] | null;
+        };
+        /** MatchPlayerOut */
+        MatchPlayerOut: {
+            /**
+             * Player Id
+             * Format: uuid
+             */
+            player_id: string;
+            team: components["schemas"]["Team"];
+            side: components["schemas"]["CourtSide"] | null;
+        };
+        /**
+         * MatchScoring
+         * @enum {string}
+         */
+        MatchScoring: "sets" | "points";
+        /** MonthSummary */
+        MonthSummary: {
+            /** Month */
+            month: number;
+            /** Games */
+            games: number;
+            /** Total Time S */
+            total_time_s: number;
+            /** Total Calories */
+            total_calories: number;
         };
         /** NoteCreate */
         NoteCreate: {
@@ -255,12 +714,103 @@ export interface components {
             /** Position Ms */
             position_ms?: number | null;
         };
+        /** OpponentOut */
+        OpponentOut: {
+            opponent: components["schemas"]["PlayerRefOut"];
+            record: components["schemas"]["RecordOut"];
+        };
+        /** OpponentPairOut */
+        OpponentPairOut: {
+            /** Opponents */
+            opponents: components["schemas"]["PlayerRefOut"][];
+            record: components["schemas"]["RecordOut"];
+        };
+        /** PairArrangementOut */
+        PairArrangementOut: {
+            left: components["schemas"]["PlayerRefOut"] | null;
+            right: components["schemas"]["PlayerRefOut"] | null;
+            record: components["schemas"]["RecordOut"];
+        };
+        /** PairOut */
+        PairOut: {
+            /** Players */
+            players: components["schemas"]["PlayerRefOut"][];
+            record: components["schemas"]["RecordOut"];
+            /**
+             * Arrangements
+             * @description Bilans wg ustawienia (kto po lewej).
+             */
+            arrangements: components["schemas"]["PairArrangementOut"][];
+        };
+        /** PairsOut */
+        PairsOut: {
+            /** Min Sample */
+            min_sample: number;
+            /** Pairs */
+            pairs: components["schemas"]["PairOut"][];
+        };
         /** PartIn */
         PartIn: {
             /** Part Number */
             part_number: number;
             /** Etag */
             etag: string;
+        };
+        /** PartnerOut */
+        PartnerOut: {
+            partner: components["schemas"]["PlayerRefOut"];
+            record: components["schemas"]["RecordOut"];
+        };
+        /** PartnerSideOut */
+        PartnerSideOut: {
+            partner: components["schemas"]["PlayerRefOut"];
+            /** @description Strona badanego gracza (partner stał po drugiej). */
+            side: components["schemas"]["CourtSide"] | null;
+            record: components["schemas"]["RecordOut"];
+        };
+        /** PlayerIn */
+        PlayerIn: {
+            /** Name */
+            name: string;
+        };
+        /** PlayerOut */
+        PlayerOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Is Self */
+            is_self: boolean;
+        };
+        /** PlayerRefOut */
+        PlayerRefOut: {
+            /**
+             * Player Id
+             * Format: uuid
+             */
+            player_id: string;
+            /** Name */
+            name: string;
+        };
+        /** PlayerStatsOut */
+        PlayerStatsOut: {
+            player: components["schemas"]["PlayerRefOut"];
+            /** Min Sample */
+            min_sample: number;
+            overall: components["schemas"]["RecordOut"];
+            /** By Side */
+            by_side: components["schemas"]["SideOut"][];
+            /** By Partner */
+            by_partner: components["schemas"]["PartnerOut"][];
+            /** By Partner And Side */
+            by_partner_and_side: components["schemas"]["PartnerSideOut"][];
+            /** By Opponent */
+            by_opponent: components["schemas"]["OpponentOut"][];
+            /** By Opponent Pair */
+            by_opponent_pair: components["schemas"]["OpponentPairOut"][];
         };
         /** QuotaOut */
         QuotaOut: {
@@ -273,6 +823,221 @@ export interface components {
              * @default 10737418240
              */
             max_file_bytes: number;
+        };
+        /**
+         * RecordOut
+         * @description Bilans policzony wprost z zapisanych meczów. Remis nie jest wygraną.
+         */
+        RecordOut: {
+            /** Matches */
+            matches: number;
+            /** Wins */
+            wins: number;
+            /** Draws */
+            draws: number;
+            /** Losses */
+            losses: number;
+            /**
+             * Win Rate
+             * @description wins / matches; null gdy brak meczów.
+             */
+            win_rate: number | null;
+            /**
+             * Win Rate Ci95 Low
+             * @description Dolna granica 95% przedziału Wilsona.
+             */
+            win_rate_ci95_low: number | null;
+            /**
+             * Win Rate Ci95 High
+             * @description Górna granica 95% przedziału Wilsona.
+             */
+            win_rate_ci95_high: number | null;
+            /**
+             * Low Sample
+             * @description Mniej meczów niż min_sample: wnioski mogą być przypadkowe.
+             */
+            low_sample: boolean;
+            /** Sets For */
+            sets_for: number;
+            /** Sets Against */
+            sets_against: number;
+            /** Games For */
+            games_for: number;
+            /** Games Against */
+            games_against: number;
+            /** Points For */
+            points_for: number;
+            /** Points Against */
+            points_against: number;
+        };
+        /** SetScore */
+        SetScore: {
+            /** A */
+            a: number;
+            /** B */
+            b: number;
+        };
+        /** SideOut */
+        SideOut: {
+            side: components["schemas"]["CourtSide"] | null;
+            record: components["schemas"]["RecordOut"];
+        };
+        /** StandingOut */
+        StandingOut: {
+            player: components["schemas"]["PlayerRefOut"];
+            record: components["schemas"]["RecordOut"];
+        };
+        /** StravaConnectUrl */
+        StravaConnectUrl: {
+            /** Authorize Url */
+            authorize_url: string;
+        };
+        /** StravaStatus */
+        StravaStatus: {
+            /** Connected */
+            connected: boolean;
+            /** Athlete Name */
+            athlete_name?: string | null;
+            /** Last Synced At */
+            last_synced_at?: string | null;
+        };
+        /**
+         * StravaWebhookEvent
+         * @description Zdarzenie webhooka Stravy (https://developers.strava.com/docs/webhooks/).
+         */
+        StravaWebhookEvent: {
+            /**
+             * Object Type
+             * @enum {string}
+             */
+            object_type: "activity" | "athlete";
+            /** Object Id */
+            object_id: number;
+            /**
+             * Aspect Type
+             * @enum {string}
+             */
+            aspect_type: "create" | "update" | "delete";
+            /** Owner Id */
+            owner_id: number;
+            /** Subscription Id */
+            subscription_id: number;
+            /** Event Time */
+            event_time: number;
+            /** Updates */
+            updates?: {
+                [key: string]: string;
+            };
+        };
+        /** SyncResult */
+        SyncResult: {
+            /**
+             * Imported
+             * @default 0
+             */
+            imported: number;
+            /**
+             * Updated
+             * @default 0
+             */
+            updated: number;
+            /**
+             * Details Fetched
+             * @default 0
+             */
+            details_fetched: number;
+            /**
+             * Details Pending
+             * @default 0
+             */
+            details_pending: number;
+            /**
+             * Rate Limited
+             * @default false
+             */
+            rate_limited: boolean;
+        };
+        /**
+         * Team
+         * @enum {string}
+         */
+        Team: "a" | "b";
+        /** Totals */
+        Totals: {
+            /** Games */
+            games: number;
+            /** Total Time S */
+            total_time_s: number;
+            /** Avg Time S */
+            avg_time_s: number | null;
+            /** Total Calories */
+            total_calories: number;
+            /** Games With Calories */
+            games_with_calories: number;
+            /** Avg Heartrate */
+            avg_heartrate: number | null;
+            /** Max Heartrate */
+            max_heartrate: number | null;
+        };
+        /** TournamentDetailOut */
+        TournamentDetailOut: {
+            tournament: components["schemas"]["TournamentOut"];
+            /** Matches */
+            matches: components["schemas"]["MatchOut"][];
+            /**
+             * Standings
+             * @description Ranking: suma punktów (americano) lub wygrane, potem bilans gemów/punktów.
+             */
+            standings: components["schemas"]["StandingOut"][];
+        };
+        /**
+         * TournamentFormat
+         * @enum {string}
+         */
+        TournamentFormat: "americano" | "mexicano" | "other";
+        /** TournamentIn */
+        TournamentIn: {
+            /**
+             * Id
+             * @description Opcjonalne ID od klienta: powtórzony POST nie tworzy duplikatu.
+             */
+            id?: string | null;
+            /** Name */
+            name: string;
+            format: components["schemas"]["TournamentFormat"];
+            /**
+             * Played At
+             * Format: date-time
+             */
+            played_at: string;
+            /** Location */
+            location?: string | null;
+            /** Points Per Match */
+            points_per_match?: number | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** TournamentOut */
+        TournamentOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            format: components["schemas"]["TournamentFormat"];
+            /**
+             * Played At
+             * Format: date-time
+             */
+            played_at: string;
+            /** Location */
+            location: string | null;
+            /** Points Per Match */
+            points_per_match: number | null;
+            /** Notes */
+            notes: string | null;
         };
         /** UploadComplete */
         UploadComplete: {
@@ -721,6 +1486,725 @@ export interface operations {
                     "application/json": {
                         [key: string]: boolean;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    strava_webhook_verify_webhooks_strava_get: {
+        parameters: {
+            query: {
+                "hub.mode": string;
+                "hub.challenge": string;
+                "hub.verify_token": string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    strava_webhook_webhooks_strava_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StravaWebhookEvent"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: boolean;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_players_players_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayerOut"][];
+                };
+            };
+        };
+    };
+    create_player_players_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlayerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayerOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_player_players__player_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                player_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rename_player_players__player_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                player_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlayerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayerOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_tournaments_tournaments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TournamentOut"][];
+                };
+            };
+        };
+    };
+    create_tournament_tournaments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TournamentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TournamentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_tournament_tournaments__tournament_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tournament_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TournamentDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_tournament_tournaments__tournament_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tournament_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_matches_matches_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+                tournament_id?: string | null;
+                player_id?: string | null;
+                scoring?: components["schemas"]["MatchScoring"] | null;
+                /** @description Od (włącznie). */
+                date_from?: string | null;
+                /** @description Do (wyłącznie). */
+                date_to?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_match_matches_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MatchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_match_matches__match_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                match_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    replace_match_matches__match_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                match_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MatchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_match_matches__match_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                match_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    player_stats_stats_player_get: {
+        parameters: {
+            query?: {
+                tournament_id?: string | null;
+                player_id?: string | null;
+                scoring?: components["schemas"]["MatchScoring"] | null;
+                /** @description Od (włącznie). */
+                date_from?: string | null;
+                /** @description Do (wyłącznie). */
+                date_to?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayerStatsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pairs_stats_stats_pairs_get: {
+        parameters: {
+            query?: {
+                tournament_id?: string | null;
+                player_id?: string | null;
+                scoring?: components["schemas"]["MatchScoring"] | null;
+                /** @description Od (włącznie). */
+                date_from?: string | null;
+                /** @description Do (wyłącznie). */
+                date_to?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PairsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    leaderboard_stats_leaderboard_get: {
+        parameters: {
+            query?: {
+                tournament_id?: string | null;
+                player_id?: string | null;
+                scoring?: components["schemas"]["MatchScoring"] | null;
+                /** @description Od (włącznie). */
+                date_from?: string | null;
+                /** @description Do (wyłącznie). */
+                date_to?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaderboardOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    strava_status_strava_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StravaStatus"];
+                };
+            };
+        };
+    };
+    strava_connect_strava_connect_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StravaConnectUrl"];
+                };
+            };
+        };
+    };
+    strava_sync_strava_sync_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncResult"];
+                };
+            };
+        };
+    };
+    strava_disconnect_strava_connection_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    strava_dashboard_strava_dashboard_get: {
+        parameters: {
+            query?: {
+                year?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Dashboard"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    strava_games_strava_games_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GamesPage"];
                 };
             };
             /** @description Validation Error */
