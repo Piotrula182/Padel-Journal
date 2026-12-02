@@ -1,6 +1,6 @@
 # 0001. Monorepo TypeScript, Next.js, Postgres, Cloudflare R2
 
-Data: 2026-12-02 · Status: zaproponowane
+Data: 2026-12-02 · Status: zastąpione przez [0002](0002-python-backend.md)
 
 ## Kontekst
 
