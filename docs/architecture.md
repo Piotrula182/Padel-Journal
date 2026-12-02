@@ -38,5 +38,7 @@ i usuwanie oryginałów po analizie (zostają highlighty).
 
 ## Status
 
-Zrobione: modele i pierwsza migracja, klient R2, kontrakt analizy z adapterem `mock`, webhook, CI.
-Następne: logowanie, endpointy uploadu + UI, kolejka jobów i import wyników, CRUD dziennika.
+Zrobione: modele i migracje, klient R2, kontrakt analizy z adapterem `mock`, webhook, CI,
+zakładka nagrań (`/videos`: upload multipart, lista, odtwarzanie, highlighty i statystyki z analizy,
+notatki do momentów w filmie, limit miejsca). Tymczasowe logowanie dev i joby w BackgroundTasks: ADR 0003.
+Następne: logowanie, kolejka jobów na Postgresie, CRUD dziennika, sprzątanie porzuconych uploadów.
