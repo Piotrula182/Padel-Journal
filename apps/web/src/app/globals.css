@@ -1,1 +1,90 @@
 @import "tailwindcss";
+
+/* Motyw: ciemny grafit + limonka w kolorze piłki. Pomarańcz tylko dla elementów Stravy. */
+@theme {
+  --color-bg: #0b1015;
+  --color-surface: #131a22;
+  --color-raised: #1c2631;
+  --color-line: #273341;
+  --color-fg: #e8eef4;
+  --color-muted: #93a3b5;
+  --color-accent: #c6f432;
+  --color-accent-fg: #11170a;
+  --color-chart: #7a9e0e;
+  --color-danger: #ff7b72;
+  --color-warn: #f5b83d;
+  --color-strava: #fc5200;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  *,
+  ::file-selector-button {
+    border-color: var(--color-line);
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+  }
+  .btn-primary:not(:disabled):hover {
+    filter: brightness(1.08);
+  }
+  .btn-secondary {
+    border-color: var(--color-line);
+    background: var(--color-raised);
+  }
+  .btn-secondary:not(:disabled):hover {
+    border-color: var(--color-muted);
+  }
+  .field {
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.625rem;
+  }
+  .field::placeholder {
+    color: var(--color-muted);
+  }
+  .data-table {
+    background: var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+  .badge-warn {
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--color-warn) 16%, transparent);
+    color: var(--color-warn);
+    padding: 0 0.3rem;
+    font-size: 0.75rem;
+  }
+}

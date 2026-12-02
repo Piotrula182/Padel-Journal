@@ -28,10 +28,7 @@ export function RecordCells({ record }: { record: MatchRecord }) {
       <td className="px-2 py-1 text-right tabular-nums">
         {record.matches}
         {record.low_sample && (
-          <span
-            className="ml-1 rounded bg-amber-100 px-1 text-xs text-amber-800"
-            title="Za mało meczów, żeby wyciągać wnioski"
-          >
+          <span className="badge-warn ml-1" title="Za mało meczów, żeby wyciągać wnioski">
             mała próba
           </span>
         )}
@@ -40,12 +37,12 @@ export function RecordCells({ record }: { record: MatchRecord }) {
         {record.wins}–{record.draws}–{record.losses}
       </td>
       <td className="px-2 py-1 text-right tabular-nums">{pct(record.win_rate)}</td>
-      <td className="px-2 py-1 text-right tabular-nums text-neutral-500">
+      <td className="px-2 py-1 text-right tabular-nums text-muted">
         {record.win_rate_ci95_low == null
           ? "–"
           : `${pct(record.win_rate_ci95_low)}–${pct(record.win_rate_ci95_high)}`}
       </td>
-      <td className="px-2 py-1 text-right tabular-nums text-neutral-500">
+      <td className="px-2 py-1 text-right tabular-nums text-muted">
         {games && `${record.games_for}:${record.games_against}`}
         {games && points && " · "}
         {points && `${record.points_for}:${record.points_against} pkt`}
@@ -56,7 +53,7 @@ export function RecordCells({ record }: { record: MatchRecord }) {
 
 export function SampleNote({ minSample }: { minSample: number }) {
   return (
-    <p className="text-xs text-neutral-500">
+    <p className="text-xs text-muted">
       Wszystkie liczby to zliczenia zapisanych meczów, bez prognoz i interpretacji. W–R–P: wygrane, remisy,
       porażki. „Zakres 95%” pokazuje, jak bardzo wynik może być dziełem przypadku. Poniżej {minSample} meczów
       oznaczamy małą próbę.

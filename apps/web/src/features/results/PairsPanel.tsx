@@ -11,10 +11,10 @@ export function PairsPanel() {
   return (
     <section className="space-y-5 overflow-x-auto">
       {pairs.data && <SampleNote minSample={pairs.data.min_sample} />}
-      {(pairs.error || board.error) && <p className="text-sm text-red-600">{pairs.error ?? board.error}</p>}
+      {(pairs.error || board.error) && <p className="text-sm text-danger">{pairs.error ?? board.error}</p>}
       <h3 className="font-medium">Pary</h3>
-      <table className="w-full rounded border bg-white text-sm">
-        <thead className="bg-neutral-100 text-neutral-600">
+      <table className="data-table w-full text-sm">
+        <thead className="bg-raised text-muted">
           <tr>
             <th className="px-2 py-1 text-left">Para / ustawienie (lewa · prawa)</th>
             <RecordHeaders />
@@ -29,7 +29,7 @@ export function PairsPanel() {
             ...p.arrangements.map((a) => (
               <tr
                 key={`${p.players.map((x) => x.player_id).join("-")}-${a.left?.player_id}-${a.right?.player_id}`}
-                className="text-neutral-600"
+                className="text-muted"
               >
                 <td className="py-1 pl-6 pr-2">
                   {a.left && a.right ? `${a.left.name} · ${a.right.name}` : "strony nieznane"}
@@ -42,14 +42,14 @@ export function PairsPanel() {
       </table>
 
       <h3 className="font-medium">Wszyscy gracze</h3>
-      <table className="w-full rounded border bg-white text-sm">
-        <thead className="bg-neutral-100 text-neutral-600">
+      <table className="data-table w-full text-sm">
+        <thead className="bg-raised text-muted">
           <tr>
             <th className="px-2 py-1 text-left">Gracz</th>
             <RecordHeaders />
           </tr>
         </thead>
-        <tbody className="divide-y">
+        <tbody className="divide-y divide-line">
           {board.data?.rows.map((r) => (
             <tr key={r.player.player_id}>
               <td className="px-2 py-1">{r.player.name}</td>

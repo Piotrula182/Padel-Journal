@@ -18,7 +18,8 @@ export function MatchList({
 }: {
   matches: Match[];
   players: Player[];
-  onChange: () => void;
+  /** Bez tej funkcji lista jest tylko do odczytu. */
+  onChange?: () => void;
 }) {
   const [error, setError] = useState<string | null>(null);
   const names = new Map(players.map((p) => [p.id, p.name]));
@@ -31,28 +32,34 @@ export function MatchList({
   async function remove(id: string) {
     try {
       await api(`/matches/${id}`, { method: "DELETE" });
-      onChange();
+      onChange?.();
     } catch (err) {
       setError(errorMessage(err));
     }
   }
 
-  if (matches.length === 0) return <p className="text-sm text-neutral-500">Brak zapisanych meczów.</p>;
+  if (matches.length === 0) return <p className="text-sm text-muted">Brak zapisanych meczów.</p>;
   return (
     <>
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <ul className="divide-y rounded border bg-white">
+      {error && <p className="text-sm text-danger">{error}</p>}
+      <ul className="card divide-y divide-line">
         {matches.map((m) => (
           <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-sm">
-            <span className="w-32 text-neutral-500">{new Date(m.played_at).toLocaleDateString("pl-PL")}</span>
-            <span className={`flex-1 ${m.winner === "a" ? "font-semibold" : ""}`}>{team(m, "a")}</span>
+            <span className="w-full text-muted sm:w-32">
+              {new Date(m.played_at).toLocaleDateString("pl-PL")}
+            </span>
+            <span className={`flex-1 ${m.winner === "a" ? "font-semibold text-accent" : ""}`}>
+              {team(m, "a")}
+            </span>
             <span className="tabular-nums">{score(m)}</span>
-            <span className={`flex-1 text-right ${m.winner === "b" ? "font-semibold" : ""}`}>
+            <span className={`flex-1 text-right ${m.winner === "b" ? "font-semibold text-accent" : ""}`}>
               {team(m, "b")}
             </span>
-            <button type="button" onClick={() => remove(m.id)} className="text-neutral-400">
-              Usuń
-            </button>
+            {onChange && (
+              <button type="button" onClick={() => remove(m.id)} className="text-muted hover:text-danger">
+                Usuń
+              </button>
+            )}
           </li>
         ))}
       </ul>

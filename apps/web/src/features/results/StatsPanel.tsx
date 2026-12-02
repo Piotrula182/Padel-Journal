@@ -17,16 +17,16 @@ function Table({
     <div className="overflow-x-auto">
       <h3 className="mb-1 font-medium">{title}</h3>
       {rows.length === 0 ? (
-        <p className="text-sm text-neutral-500">Brak danych.</p>
+        <p className="text-sm text-muted">Brak danych.</p>
       ) : (
-        <table className="w-full rounded border bg-white text-sm">
-          <thead className="bg-neutral-100 text-neutral-600">
+        <table className="data-table w-full text-sm">
+          <thead className="bg-raised text-muted">
             <tr>
               <th className="px-2 py-1 text-left">&nbsp;</th>
               <RecordHeaders />
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody className="divide-y divide-line">
             {rows.map((r) => (
               <tr key={r.key}>
                 <td className="px-2 py-1">{r.label}</td>
@@ -50,11 +50,7 @@ export function StatsPanel({ players }: { players: Player[] }) {
     <section className="space-y-5">
       <label className="text-sm">
         Gracz
-        <select
-          value={playerId}
-          onChange={(e) => setPlayerId(e.target.value)}
-          className="ml-2 rounded border px-2 py-1"
-        >
+        <select value={playerId} onChange={(e) => setPlayerId(e.target.value)} className="field ml-2">
           {players.map((p) => (
             <option key={p.id} value={p.is_self ? "" : p.id}>
               {p.name}
@@ -62,7 +58,7 @@ export function StatsPanel({ players }: { players: Player[] }) {
           ))}
         </select>
       </label>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
       {data && (
         <>
           <SampleNote minSample={data.min_sample} />

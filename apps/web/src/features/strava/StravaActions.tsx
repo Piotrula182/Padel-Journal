@@ -40,11 +40,11 @@ export function ConnectButton() {
         type="button"
         onClick={connect}
         disabled={busy}
-        className="rounded-md bg-[#FC5200] px-4 py-2 font-semibold text-white hover:bg-[#e04a00] disabled:opacity-60"
+        className="btn bg-strava text-white hover:brightness-110"
       >
         Połącz ze Stravą
       </button>
-      {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="mt-2 text-sm text-danger">{error}</p> : null}
     </div>
   );
 }
@@ -84,15 +84,10 @@ export function SyncButton({ autoStart = false }: { autoStart?: boolean }) {
 
   return (
     <div className="flex flex-col items-end gap-1">
-      <button
-        type="button"
-        onClick={sync}
-        disabled={busy}
-        className="rounded-md border border-neutral-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-neutral-100 disabled:opacity-60"
-      >
+      <button type="button" onClick={sync} disabled={busy} className="btn btn-secondary">
         {busy ? "Synchronizuję…" : "Synchronizuj"}
       </button>
-      {message ? <p className="max-w-xs text-right text-xs text-neutral-600">{message}</p> : null}
+      {message ? <p className="max-w-xs text-right text-xs text-muted">{message}</p> : null}
     </div>
   );
 }
@@ -106,19 +101,15 @@ export function DisconnectButton() {
   }
   if (!confirming) {
     return (
-      <button
-        type="button"
-        onClick={() => setConfirming(true)}
-        className="text-sm text-neutral-500 underline"
-      >
+      <button type="button" onClick={() => setConfirming(true)} className="text-sm text-muted underline">
         Odłącz Stravę
       </button>
     );
   }
   return (
-    <span className="text-sm text-neutral-700">
+    <span className="text-sm text-muted">
       Usunąć połączenie i zaimportowane gry?{" "}
-      <button type="button" onClick={disconnect} className="font-medium text-red-700 underline">
+      <button type="button" onClick={disconnect} className="font-medium text-danger underline">
         Tak, odłącz
       </button>{" "}
       <button type="button" onClick={() => setConfirming(false)} className="underline">

@@ -21,9 +21,9 @@ export async function StravaDashboard({ year, status }: { year?: number; status?
   if (!stravaStatus.connected) {
     return (
       <div className="space-y-4">
-        {notice ? <p className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">{notice}</p> : null}
-        <div className="rounded-lg border border-neutral-200 bg-white p-6">
-          <p className="text-neutral-700">
+        {notice ? <p className="rounded-lg bg-warn/10 p-3 text-sm text-warn">{notice}</p> : null}
+        <div className="card p-6">
+          <p className="text-muted">
             Połącz konto Strava, a gry zapisane jako <strong>Padel</strong> trafią tutaj: liczba gier, czas,
             kalorie i widok miesięczny. Twoje dane widzisz tylko Ty.
           </p>
@@ -48,7 +48,7 @@ export async function StravaDashboard({ year, status }: { year?: number; status?
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm text-neutral-600">
+          <p className="text-sm text-muted">
             Połączono jako <strong>{stravaStatus.athlete_name ?? "zawodnik Strava"}</strong>. Łącznie{" "}
             {gamesLabel(dashboard.all_time_games)}, {formatDuration(dashboard.all_time_time_s)}.
           </p>
@@ -60,8 +60,8 @@ export async function StravaDashboard({ year, status }: { year?: number; status?
                 aria-current={y === dashboard.year ? "page" : undefined}
                 className={`rounded-full px-3 py-1 text-sm ${
                   y === dashboard.year
-                    ? "bg-neutral-900 text-white"
-                    : "bg-white text-neutral-700 hover:bg-neutral-100"
+                    ? "bg-accent font-semibold text-accent-fg"
+                    : "bg-surface text-muted hover:bg-raised"
                 }`}
               >
                 {y}
@@ -76,7 +76,7 @@ export async function StravaDashboard({ year, status }: { year?: number; status?
       <MonthlyChart months={dashboard.months} year={dashboard.year} />
       <GamesList page={games} />
 
-      <footer className="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
+      <footer className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
         <span>Dane: Strava</span>
         <DisconnectButton />
       </footer>

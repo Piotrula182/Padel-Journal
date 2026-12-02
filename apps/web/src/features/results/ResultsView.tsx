@@ -26,9 +26,8 @@ export function ResultsView() {
   const matches = useApi<Match[]>("/matches?limit=500");
 
   const error = players.error ?? tournaments.error ?? matches.error;
-  if (error) return <p className="text-red-600">{error}</p>;
-  if (!players.data || !tournaments.data || !matches.data)
-    return <p className="text-neutral-500">Ładowanie…</p>;
+  if (error) return <p className="text-danger">{error}</p>;
+  if (!players.data || !tournaments.data || !matches.data) return <p className="text-muted">Ładowanie…</p>;
 
   return (
     <div className="space-y-6">
@@ -38,7 +37,7 @@ export function ResultsView() {
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`px-3 py-2 text-sm ${tab === t.id ? "border-b-2 border-neutral-900 font-medium" : "text-neutral-500"}`}
+            className={`px-3 py-2 text-sm ${tab === t.id ? "border-b-2 border-accent font-medium" : "text-muted"}`}
           >
             {t.label}
           </button>

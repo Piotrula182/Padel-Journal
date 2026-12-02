@@ -98,9 +98,9 @@ export function MatchForm({
     }
   }
 
-  const input = "rounded border px-2 py-1";
+  const input = "field";
   return (
-    <form onSubmit={submit} className="space-y-4 rounded border bg-white p-4">
+    <form onSubmit={submit} className="card space-y-4 p-4">
       <h2 className="font-semibold">Dodaj mecz</h2>
       <div className="flex flex-wrap gap-3">
         <label className="text-sm">
@@ -154,16 +154,16 @@ export function MatchForm({
         )}
       </div>
 
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid gap-2 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-2">
         {slots.map((slot, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: stałe 4 miejsca na korcie
           <div key={i} className="flex items-center gap-2">
-            <span className="w-24 text-sm text-neutral-500">{SLOTS[i]?.label}</span>
+            <span className="w-24 text-sm text-muted">{SLOTS[i]?.label}</span>
             <select
               value={slot.playerId}
               onChange={(e) => setSlot(i, { playerId: e.target.value })}
               required
-              className={`flex-1 ${input}`}
+              className={`min-w-0 flex-1 ${input}`}
             >
               <option value="">wybierz gracza</option>
               {players.map((p) => (
@@ -187,8 +187,8 @@ export function MatchForm({
       </div>
 
       {scoring === "sets" ? (
-        <div className="flex items-center gap-3 text-sm">
-          <span className="text-neutral-500">Sety (A:B)</span>
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          <span className="text-muted">Sety (A:B)</span>
           {sets.map(([a, b], i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: kolejne sety
             <span key={i} className="flex items-center gap-1">
@@ -216,7 +216,7 @@ export function MatchForm({
         </div>
       ) : (
         <div className="flex items-center gap-2 text-sm">
-          <span className="text-neutral-500">Punkty A:B</span>
+          <span className="text-muted">Punkty A:B</span>
           <input
             type="number"
             min={0}
@@ -246,8 +246,8 @@ export function MatchForm({
         maxLength={5000}
         className={`w-full ${input}`}
       />
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <button type="submit" disabled={saving} className="rounded bg-neutral-900 px-4 py-1.5 text-white">
+      {error && <p className="text-sm text-danger">{error}</p>}
+      <button type="submit" disabled={saving} className="btn btn-primary">
         {saving ? "Zapisuję…" : "Zapisz mecz"}
       </button>
     </form>

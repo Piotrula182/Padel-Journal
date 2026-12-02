@@ -3,10 +3,10 @@ import type { Totals } from "./types";
 
 function Tile({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="rounded-lg border border-neutral-200 bg-white p-4">
-      <p className="text-sm text-neutral-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums">{value}</p>
-      {note ? <p className="mt-1 text-xs text-neutral-500">{note}</p> : null}
+    <div className="card p-4">
+      <p className="text-sm text-muted">{label}</p>
+      <p className="mt-1 text-2xl font-semibold">{value}</p>
+      {note ? <p className="mt-1 text-xs text-muted">{note}</p> : null}
     </div>
   );
 }

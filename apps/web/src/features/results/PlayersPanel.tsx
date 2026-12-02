@@ -32,7 +32,7 @@ export function PlayersPanel({ players, onChange }: { players: Player[]; onChang
 
   return (
     <section className="space-y-3">
-      <p className="text-sm text-neutral-600">
+      <p className="text-sm text-muted">
         Gracze nie muszą mieć konta. To Twoja prywatna lista osób, z którymi i przeciwko którym grasz.
       </p>
       <form onSubmit={add} className="flex gap-2">
@@ -42,21 +42,21 @@ export function PlayersPanel({ players, onChange }: { players: Player[]; onChang
           placeholder="Imię lub ksywka"
           maxLength={100}
           required
-          className="flex-1 rounded border px-2 py-1"
+          className="field flex-1"
         />
-        <button type="submit" className="rounded bg-neutral-900 px-3 py-1 text-white">
+        <button type="submit" className="btn btn-primary">
           Dodaj
         </button>
       </form>
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <ul className="divide-y rounded border bg-white">
+      {error && <p className="text-sm text-danger">{error}</p>}
+      <ul className="card divide-y divide-line">
         {players.map((p) => (
           <li key={p.id} className="flex items-center justify-between px-3 py-2">
             <span>
-              {p.name} {p.is_self && <span className="text-xs text-neutral-500">(Ty)</span>}
+              {p.name} {p.is_self && <span className="text-xs text-muted">(Ty)</span>}
             </span>
             {!p.is_self && (
-              <button type="button" onClick={() => remove(p.id)} className="text-sm text-neutral-500">
+              <button type="button" onClick={() => remove(p.id)} className="text-sm text-muted">
                 Usuń
               </button>
             )}

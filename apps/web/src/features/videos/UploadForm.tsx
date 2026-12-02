@@ -14,6 +14,7 @@ const ERRORS: Record<string, string> = {
   storage_quota_exceeded: "Brak miejsca w limicie. Usuń starsze nagranie i spróbuj ponownie.",
   unsupported_type: "To nie wygląda na plik wideo (obsługujemy m.in. MP4, MOV, WebM).",
   upload_incomplete: "Nie wszystkie części pliku dotarły. Spróbuj ponownie.",
+  storage_not_configured: "Wgrywanie niedostępne: magazyn plików nie jest skonfigurowany.",
   size_mismatch: "Rozmiar wgranego pliku się nie zgadza. Spróbuj ponownie.",
 };
 
@@ -74,11 +75,11 @@ export function UploadForm({ quota, onUploaded }: Props) {
   const pct = file && progress !== null ? Math.floor((progress / file.size) * 100) : 0;
 
   return (
-    <form onSubmit={start} className="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
+    <form onSubmit={start} className="card p-4">
       <h2 className="font-medium">Wgraj nagranie meczu</h2>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <label className="text-sm">
-          <span className="text-neutral-600">Plik wideo (do 10 GB)</span>
+          <span className="text-muted">Plik wideo (do 10 GB)</span>
           <input
             type="file"
             accept="video/*"
@@ -88,11 +89,11 @@ export function UploadForm({ quota, onUploaded }: Props) {
               setFile(f);
               setError(f ? validate(f) : null);
             }}
-            className="mt-1 block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-neutral-100 file:px-3 file:py-1.5"
+            className="mt-1 block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-raised file:text-fg file:px-3 file:py-1.5"
           />
         </label>
         <label className="text-sm">
-          <span className="text-neutral-600">Tytuł (opcjonalnie)</span>
+          <span className="text-muted">Tytuł (opcjonalnie)</span>
           <input
             type="text"
             value={title}
@@ -100,37 +101,29 @@ export function UploadForm({ quota, onUploaded }: Props) {
             disabled={uploading}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="np. Liga czwartkowa, półfinał"
-            className="mt-1 block w-full rounded-md border border-neutral-300 px-3 py-1.5"
+            className="field mt-1 block w-full"
           />
         </label>
       </div>
 
       {uploading && file && (
         <div className="mt-4">
-          <div className="h-2 overflow-hidden rounded-full bg-neutral-200">
-            <div className="h-full bg-emerald-600 transition-all" style={{ width: `${pct}%` }} />
+          <div className="h-2 overflow-hidden rounded-full bg-raised">
+            <div className="h-full bg-accent transition-all" style={{ width: `${pct}%` }} />
           </div>
-          <p className="mt-1 text-sm text-neutral-600">
+          <p className="mt-1 text-sm text-muted">
             {pct}% · {formatBytes(progress)} z {formatBytes(file.size)}. Nie zamykaj tej karty.
           </p>
         </div>
       )}
-      {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-3 text-sm text-danger">{error}</p>}
 
       <div className="mt-4 flex gap-2">
-        <button
-          type="submit"
-          disabled={!file || uploading}
-          className="rounded-md bg-emerald-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-        >
+        <button type="submit" disabled={!file || uploading} className="btn btn-primary">
           {uploading ? "Wgrywanie…" : "Wgraj"}
         </button>
         {uploading && (
-          <button
-            type="button"
-            onClick={() => abortRef.current?.abort()}
-            className="rounded-md border border-neutral-300 px-4 py-2 text-sm"
-          >
+          <button type="button" onClick={() => abortRef.current?.abort()} className="btn btn-secondary">
             Anuluj
           </button>
         )}

@@ -46,7 +46,7 @@ export function TournamentsPanel({
     }
   }
 
-  const input = "rounded border px-2 py-1";
+  const input = "field";
   return (
     <section className="space-y-4">
       <form onSubmit={add} className="flex flex-wrap gap-2">
@@ -76,15 +76,13 @@ export function TournamentsPanel({
           required
           className={input}
         />
-        <button type="submit" className="rounded bg-neutral-900 px-3 py-1 text-white">
+        <button type="submit" className="btn btn-primary">
           Dodaj turniej
         </button>
       </form>
-      <p className="text-xs text-neutral-500">
-        Mecze turnieju dodajesz w zakładce „Mecze”, wybierając turniej.
-      </p>
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <ul className="divide-y rounded border bg-white">
+      <p className="text-xs text-muted">Mecze turnieju dodajesz w zakładce „Mecze”, wybierając turniej.</p>
+      {error && <p className="text-sm text-danger">{error}</p>}
+      <ul className="card divide-y divide-line empty:hidden">
         {tournaments.map((t) => (
           <li key={t.id} className="px-3 py-2">
             <button
@@ -93,24 +91,24 @@ export function TournamentsPanel({
               className="flex w-full justify-between text-left"
             >
               <span className="font-medium">{t.name}</span>
-              <span className="text-sm text-neutral-500">
+              <span className="text-sm text-muted">
                 {FORMAT_LABEL[t.format]} · {new Date(t.played_at).toLocaleDateString("pl-PL")}
               </span>
             </button>
             {openId === t.id && detail.data && (
               <div className="mt-2 overflow-x-auto">
-                <p className="mb-1 text-sm text-neutral-500">
+                <p className="mb-1 text-sm text-muted">
                   Tabela: suma punktów, potem bilans. {detail.data.matches.length} meczów.
                 </p>
                 <table className="w-full text-sm">
-                  <thead className="bg-neutral-100 text-neutral-600">
+                  <thead className="bg-raised text-muted">
                     <tr>
                       <th className="px-2 py-1 text-left">#</th>
                       <th className="px-2 py-1 text-left">Gracz</th>
                       <RecordHeaders />
                     </tr>
                   </thead>
-                  <tbody className="divide-y">
+                  <tbody className="divide-y divide-line">
                     {detail.data.standings.map((s, i) => (
                       <tr key={s.player.player_id}>
                         <td className="px-2 py-1">{i + 1}</td>
