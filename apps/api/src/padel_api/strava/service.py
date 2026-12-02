@@ -4,11 +4,13 @@ Wszystko idempotentne: aktywność Stravy ma unikalne `strava_id`, ponowny impor
 """
 
 import contextlib
+import logging
 import uuid
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
+from pydantic import ValidationError
 from sqlalchemy import delete, extract, func, select
 from sqlalchemy.orm import Session
 
@@ -28,6 +30,8 @@ from padel_api.strava.payloads import (
     StravaWebhookEvent,
 )
 from padel_api.strava.schemas import Dashboard, MonthSummary, SyncResult, Totals
+
+logger = logging.getLogger(__name__)
 
 # Typ sportu "Padel" w Stravie (sport_type). Gry zapisane jako inny sport nie są importowane.
 PADEL_SPORT_TYPES = frozenset({"Padel"})
@@ -287,9 +291,14 @@ def process_pending_events(session: Session, ctx: StravaContext, limit: int = 50
         try:
             process_event(session, ctx, StravaWebhookEvent.model_validate(stored.payload))
         except StravaRateLimitError:
+            session.rollback()
             break  # spróbujemy w następnym przebiegu
         except StravaUnauthorizedError:
-            pass  # konto bez dostępu; usunie je zdarzenie deautoryzacji lub synchronizacja
+            session.rollback()  # konto bez dostępu; usunie je zdarzenie deautoryzacji lub synchronizacja
+        except (StravaError, ValidationError):
+            # Jedno złe zdarzenie nie może blokować kolejnych; stan i tak wyrówna synchronizacja
+            session.rollback()
+            logger.warning("Strava webhook event %s skipped", stored.event_id, exc_info=True)
         stored.processed_at = datetime.now(UTC)
         session.commit()
         done += 1

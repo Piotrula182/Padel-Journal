@@ -21,7 +21,7 @@ from padel_api.db import get_session
 from padel_api.main import create_app
 from padel_api.models import StravaActivity, StravaConnection, User, WebhookEvent
 from padel_api.routers.strava import get_strava_context
-from padel_api.strava import StravaClient, TokenCipher, service
+from padel_api.strava import StravaClient, StravaError, StravaUnauthorizedError, TokenCipher, service
 from padel_api.strava.oauth_state import create_state, verify_state
 from padel_api.strava.payloads import StravaWebhookEvent
 from padel_api.strava.service import StravaContext
@@ -64,8 +64,10 @@ class FakeStrava:
         url = request.url
         if url.path == "/oauth/token":
             form = parse_qs(request.content.decode())
-            if self.revoked or form["client_secret"] != [CLIENT_SECRET]:
-                return httpx.Response(400, json={"message": "Bad Request"})
+            if form["client_secret"] != [CLIENT_SECRET]:
+                return httpx.Response(400, json=_bad_request("Application"))
+            if self.revoked:
+                return httpx.Response(400, json=_bad_request("RefreshToken"))
             if form["grant_type"] == ["refresh_token"]:
                 self.refreshes += 1
             body: dict[str, Any] = {
@@ -98,6 +100,10 @@ class FakeStrava:
                 200, json={**self.activities[act_id], "calories": self.calories.get(act_id)}
             )
         return httpx.Response(404)
+
+
+def _bad_request(resource: str) -> dict[str, Any]:
+    return {"message": "Bad Request", "errors": [{"resource": resource, "field": "x", "code": "invalid"}]}
 
 
 def _ts(iso: str) -> int:
@@ -173,7 +179,8 @@ def test_oauth_state_is_bound_to_user_and_expires() -> None:
     assert not verify_state("k", state, uid, now=1000 + 601)  # wygasł
     assert not verify_state("k", state, uuid.uuid4(), now=1500)  # inny użytkownik
     assert not verify_state("other", state, uid, now=1500)  # inny klucz
-    assert not verify_state("k", state[:-1] + "0", uid, now=1500)  # zmieniony podpis
+    tampered = state[:-1] + ("1" if state[-1] == "0" else "0")
+    assert not verify_state("k", tampered, uid, now=1500)  # zmieniony podpis
 
 
 def test_connect_returns_authorize_url(api: TestClient) -> None:
@@ -453,3 +460,37 @@ def test_deauthorization_event(
         fake.revoked = True
         service.process_event(s, ctx, event)
         assert s.scalar(select(func.count()).select_from(StravaConnection)) == 0
+
+
+def test_config_error_on_refresh_does_not_delete_data(
+    fake: FakeStrava, ctx: StravaContext, user: User, session_factory: sessionmaker[Session]
+) -> None:
+    bad = StravaContext(
+        client=StravaClient("123", "wrong", http=httpx.Client(transport=httpx.MockTransport(fake.handler))),
+        cipher=ctx.cipher,
+    )
+    with session_factory() as s:
+        conn = _connected(s, ctx, user)
+        conn.expires_at = datetime.now(UTC)
+        s.commit()
+        with pytest.raises(StravaError) as exc:
+            service.access_token(s, bad, conn)
+        assert not isinstance(exc.value, StravaUnauthorizedError)
+
+
+def test_failing_event_does_not_block_others(
+    api: TestClient,
+    user: User,
+    fake: FakeStrava,
+    ctx: StravaContext,
+    session_factory: sessionmaker[Session],
+) -> None:
+    _connect(api, user)
+    fake.activities = {5: _activity(5, "2026-07-01T10:00:00")}
+    with session_factory() as s:  # zdarzenie z niepoprawnym payloadem w bazie
+        s.add(WebhookEvent(provider="strava", event_id="broken", payload={"x": 1}))
+        s.commit()
+    api.post("/webhooks/strava", json=_event(5))
+    with session_factory() as s:
+        assert service.process_pending_events(s, ctx) == 2
+        assert s.scalar(select(func.count()).select_from(StravaActivity)) == 1

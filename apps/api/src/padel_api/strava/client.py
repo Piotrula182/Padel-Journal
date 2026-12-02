@@ -39,6 +39,18 @@ class StravaNotFoundError(StravaError):
     pass
 
 
+_GRANT_RESOURCES = frozenset({"RefreshToken", "AuthorizationCode"})
+
+
+def _rejects_grant(response: httpx.Response) -> bool:
+    """Strava zwraca np. {"errors": [{"resource": "RefreshToken", "code": "invalid"}]}."""
+    try:
+        errors = response.json().get("errors", [])
+        return any(isinstance(e, dict) and e.get("resource") in _GRANT_RESOURCES for e in errors)
+    except (ValueError, AttributeError):
+        return False
+
+
 class StravaClient:
     def __init__(self, client_id: str, client_secret: str, http: httpx.Client | None = None) -> None:
         self._client_id = client_id
@@ -85,8 +97,10 @@ class StravaClient:
     def _token_request(self, extra: dict[str, str]) -> Any:
         body = {"client_id": self._client_id, "client_secret": self._client_secret, **extra}
         response = self._http.post(TOKEN_URL, data=body)
-        if response.status_code in (400, 401):  # zły kod albo odwołany refresh token
-            raise StravaUnauthorizedError(response.status_code, "token request rejected")
+        if response.status_code == 400 and _rejects_grant(response):
+            # Odwołany refresh token lub zużyty kod. Inne 400 (np. zły client_secret) to błąd konfiguracji,
+            # który nie może skasować danych użytkownika.
+            raise StravaUnauthorizedError(400, "grant rejected")
         return self._check(response)
 
     def _get(self, access_token: str, path: str, params: dict[str, int]) -> Any:
