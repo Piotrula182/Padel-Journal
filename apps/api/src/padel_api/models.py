@@ -101,6 +101,7 @@ class Video(TimestampMixin, Base):
     journal_entry_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("journal_entries.id", ondelete="SET NULL"), index=True
     )
+    title: Mapped[str | None] = mapped_column(String(200))
     storage_key: Mapped[str] = mapped_column(String(500), unique=True)
     upload_id: Mapped[str | None] = mapped_column(String(500))  # multipart upload w R2
     original_name: Mapped[str | None] = mapped_column(String(500))
@@ -111,6 +112,20 @@ class Video(TimestampMixin, Base):
     status: Mapped[VideoStatus] = mapped_column(
         _enum(VideoStatus, "video_status"), default=VideoStatus.UPLOADING
     )
+
+
+class VideoNote(TimestampMixin, Base):
+    """Notatka użytkownika do nagrania, opcjonalnie przypięta do momentu w filmie."""
+
+    __tablename__ = "video_notes"
+    __table_args__ = (Index("ix_video_notes_video_position", "video_id", "position_ms"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    video_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("videos.id", ondelete="CASCADE"))
+    # Właściciel zapisany wprost, żeby każde zapytanie mogło filtrować po user_id.
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    position_ms: Mapped[int | None] = mapped_column(Integer)  # None = notatka do całego nagrania
+    body: Mapped[str] = mapped_column(Text)
 
 
 class AnalysisJobStatus(enum.StrEnum):

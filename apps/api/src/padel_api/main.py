@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from padel_api.config import get_settings
-from padel_api.routers import webhooks
+from padel_api.routers import videos, webhooks
 
 
 def create_app() -> FastAPI:
@@ -16,6 +16,7 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    app.include_router(videos.router)
     app.include_router(webhooks.router)
 
     @app.get("/health", tags=["meta"])

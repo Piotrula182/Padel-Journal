@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 
 import boto3
 from botocore.config import Config
+from botocore.exceptions import ClientError
 
 from padel_api.storage.keys import part_count
 
@@ -22,6 +23,10 @@ class MultipartUpload:
 class CompletedPart:
     part_number: int
     etag: str
+
+
+class StorageError(Exception):
+    """Błąd po stronie R2 (np. niekompletny multipart). Nie wycieka szczegółów boto3 poza moduł."""
 
 
 class R2Storage:
@@ -55,21 +60,33 @@ class R2Storage:
 
     def complete_multipart_upload(self, *, key: str, upload_id: str, parts: list[CompletedPart]) -> None:
         ordered = sorted(parts, key=lambda p: p.part_number)
-        self._s3.complete_multipart_upload(
-            Bucket=self.bucket,
-            Key=key,
-            UploadId=upload_id,
-            MultipartUpload={"Parts": [{"PartNumber": p.part_number, "ETag": p.etag} for p in ordered]},
-        )
+        try:
+            self._s3.complete_multipart_upload(
+                Bucket=self.bucket,
+                Key=key,
+                UploadId=upload_id,
+                MultipartUpload={"Parts": [{"PartNumber": p.part_number, "ETag": p.etag} for p in ordered]},
+            )
+        except ClientError as e:
+            raise StorageError(str(e)) from e
 
     def abort_multipart_upload(self, *, key: str, upload_id: str) -> None:
-        self._s3.abort_multipart_upload(Bucket=self.bucket, Key=key, UploadId=upload_id)
+        try:
+            self._s3.abort_multipart_upload(Bucket=self.bucket, Key=key, UploadId=upload_id)
+        except ClientError as e:
+            # Upload już zakończony lub przerwany: nie ma czego sprzątać.
+            if e.response.get("Error", {}).get("Code") != "NoSuchUpload":
+                raise StorageError(str(e)) from e
 
     def presign_get(self, key: str, expires_in: int = 3600) -> str:
         """Krótko żyjący link do odtwarzania lub dla usługi analizy."""
         return self._s3.generate_presigned_url(
             "get_object", Params={"Bucket": self.bucket, "Key": key}, ExpiresIn=expires_in
         )
+
+    def object_size(self, key: str) -> int:
+        """Rzeczywisty rozmiar obiektu (HEAD), żeby limit miejsca nie opierał się na deklaracji klienta."""
+        return self._s3.head_object(Bucket=self.bucket, Key=key)["ContentLength"]
 
     def delete_object(self, key: str) -> None:
         self._s3.delete_object(Bucket=self.bucket, Key=key)

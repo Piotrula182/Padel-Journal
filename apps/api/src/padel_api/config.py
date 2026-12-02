@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     analysis_provider: str = "mock"
     analysis_webhook_secret: str  # wymagane, bez domyślnej wartości
 
+    # ZAŁOŻENIE do czasu logowania: wszystkie żądania działają jako ten użytkownik (tylko dev!).
+    dev_user_email: str | None = None
+
     # Adres frontendu (CORS) i publiczny adres API (callbacki webhooków)
     web_url: str = "http://localhost:3000"
     api_url: str = "http://localhost:8000"
