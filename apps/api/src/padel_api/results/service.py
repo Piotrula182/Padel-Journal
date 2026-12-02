@@ -171,6 +171,7 @@ def delete_tournament(session: Session, user: User, tournament_id: uuid.UUID) ->
     # Jawnie, nie tylko przez ON DELETE CASCADE: działa też bez wymuszania FK (SQLite w testach).
     for m in session.scalars(_match_query(user.id, MatchFilter(tournament_id=t.id))):
         session.delete(m)
+    session.flush()  # najpierw mecze (ORM nie zna relacji mecz–turniej, więc sam kolejności nie ustali)
     session.delete(t)
     session.commit()
 

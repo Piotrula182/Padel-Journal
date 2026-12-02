@@ -11,6 +11,9 @@ export default function HomePage() {
         <Link href="/results" className="underline">
           Wyniki i składy
         </Link>
+        <Link href="/strava" className="underline">
+          Gry ze Stravy
+        </Link>
       </nav>
     </main>
   );

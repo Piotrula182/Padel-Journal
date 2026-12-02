@@ -294,3 +294,45 @@ class MatchPlayer(Base):
     side: Mapped[CourtSide | None] = mapped_column(_enum(CourtSide, "court_side"))
 
     match: Mapped[Match] = relationship(back_populates="players")
+
+
+class StravaConnection(TimestampMixin, Base):
+    """Połączenie konta użytkownika ze Stravą (OAuth). Tokeny zaszyfrowane (Fernet, STRAVA_TOKEN_KEY)."""
+
+    __tablename__ = "strava_connections"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), unique=True)
+    athlete_id: Mapped[int] = mapped_column(BigInteger, unique=True)
+    athlete_name: Mapped[str | None] = mapped_column(String(200))
+    scope: Mapped[str] = mapped_column(String(200))
+    access_token_enc: Mapped[str] = mapped_column(Text)
+    refresh_token_enc: Mapped[str] = mapped_column(Text)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # Granica importu przyrostowego: start najnowszej zaimportowanej aktywności (parametr `after`)
+    synced_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class StravaActivity(TimestampMixin, Base):
+    """Gra padla zaimportowana ze Stravy. Widoczna tylko dla właściciela (umowa API Stravy)."""
+
+    __tablename__ = "strava_activities"
+    __table_args__ = (Index("ix_strava_activities_user_start", "user_id", "start_date"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    # Idempotentny import: jedna aktywność Stravy = jeden wiersz
+    strava_id: Mapped[int] = mapped_column(BigInteger, unique=True)
+    name: Mapped[str] = mapped_column(String(300))
+    sport_type: Mapped[str] = mapped_column(String(50))
+    start_date: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # Czas lokalny zawodnika bez strefy (tak zwraca Strava); po nim grupujemy miesiące
+    start_date_local: Mapped[datetime] = mapped_column(DateTime(timezone=False))
+    elapsed_time_s: Mapped[int] = mapped_column(Integer)
+    moving_time_s: Mapped[int] = mapped_column(Integer)
+    # Kalorie są tylko w szczegółach aktywności (osobne zapytanie), więc mogą dojść później
+    calories: Mapped[float | None] = mapped_column(Float)
+    average_heartrate: Mapped[float | None] = mapped_column(Float)
+    max_heartrate: Mapped[float | None] = mapped_column(Float)
+    details_fetched: Mapped[bool] = mapped_column(Boolean, default=False)

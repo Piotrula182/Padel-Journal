@@ -1,5 +1,5 @@
 import uuid
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from typing import Any
 
 import pytest
@@ -50,7 +50,8 @@ def sets_match(a: list[str], b: list[str], sets: list[tuple[int, int]], **extra:
     }
 
 
-def test_requires_login_without_dev_user(client: TestClient) -> None:
+def test_requires_login_without_dev_user(client: TestClient, login_as: Callable[[str | None], None]) -> None:
+    login_as(None)
     assert client.get("/players").status_code == 401
 
 

@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from padel_api.config import get_settings
-from padel_api.routers import results, videos, webhooks
+from padel_api.routers import results, strava, videos, webhooks
 
 
 def create_app() -> FastAPI:
@@ -19,6 +19,7 @@ def create_app() -> FastAPI:
     app.include_router(videos.router)
     app.include_router(webhooks.router)
     app.include_router(results.router)
+    app.include_router(strava.router)
 
     @app.get("/health", tags=["meta"])
     def health() -> dict[str, str]:

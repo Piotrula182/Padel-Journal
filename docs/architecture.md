@@ -43,6 +43,11 @@ i stroną kortu), turnieje americano (`tournaments`). Statystyki (`/stats/player
 `/stats/leaderboard`, tabela w `/tournaments/{id}`) to deterministyczne zliczenia z liczbą meczów,
 95% przedziałem Wilsona i flagą małej próby. Szczegóły: ADR 0003.
 
+## Strava
+
+Import gier padla ze Stravy (OAuth, `strava_connections` + `strava_activities`), dashboard liczony z naszej bazy.
+Szczegóły i ograniczenia API: `docs/adr/0004-strava-integration.md`, konfiguracja: `docs/strava-setup.md`.
+
 ## Status
 
 Zrobione: modele i migracje, klient R2, kontrakt analizy z adapterem `mock`, webhook, CI,
