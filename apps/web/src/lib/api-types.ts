@@ -4,756 +4,1122 @@
  */
 
 export interface paths {
-    "/videos/quota": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Quota */
-        get: operations["get_quota_videos_quota_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+  "/webhooks/analysis/{provider_name}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/videos": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Videos */
-        get: operations["list_videos_videos_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    get?: never;
+    put?: never;
+    /** Analysis Webhook */
+    post: operations["analysis_webhook_webhooks_analysis__provider_name__post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/players": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/videos/uploads": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Create Upload */
-        post: operations["create_upload_videos_uploads_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    /** List Players */
+    get: operations["list_players_players_get"];
+    put?: never;
+    /** Create Player */
+    post: operations["create_player_players_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/players/{player_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/videos/{video_id}/complete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Complete Upload */
-        post: operations["complete_upload_videos__video_id__complete_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete Player */
+    delete: operations["delete_player_players__player_id__delete"];
+    options?: never;
+    head?: never;
+    /** Rename Player */
+    patch: operations["rename_player_players__player_id__patch"];
+    trace?: never;
+  };
+  "/tournaments": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/videos/{video_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Video */
-        get: operations["get_video_videos__video_id__get"];
-        put?: never;
-        post?: never;
-        /**
-         * Delete Video
-         * @description Usuwa nagranie z R2 i z bazy (razem z notatkami i wynikiem analizy). Zwalnia miejsce w limicie.
-         */
-        delete: operations["delete_video_videos__video_id__delete"];
-        options?: never;
-        head?: never;
-        /** Update Video */
-        patch: operations["update_video_videos__video_id__patch"];
-        trace?: never;
+    /** List Tournaments */
+    get: operations["list_tournaments_tournaments_get"];
+    put?: never;
+    /** Create Tournament */
+    post: operations["create_tournament_tournaments_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/tournaments/{tournament_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/videos/{video_id}/notes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Create Note */
-        post: operations["create_note_videos__video_id__notes_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    /** Get Tournament */
+    get: operations["get_tournament_tournaments__tournament_id__get"];
+    put?: never;
+    post?: never;
+    /** Delete Tournament */
+    delete: operations["delete_tournament_tournaments__tournament_id__delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/matches": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/videos/{video_id}/notes/{note_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Delete Note */
-        delete: operations["delete_note_videos__video_id__notes__note_id__delete"];
-        options?: never;
-        head?: never;
-        /** Update Note */
-        patch: operations["update_note_videos__video_id__notes__note_id__patch"];
-        trace?: never;
+    /** List Matches */
+    get: operations["list_matches_matches_get"];
+    put?: never;
+    /** Create Match */
+    post: operations["create_match_matches_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/matches/{match_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/webhooks/analysis/{provider_name}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Analysis Webhook */
-        post: operations["analysis_webhook_webhooks_analysis__provider_name__post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    /** Get Match */
+    get: operations["get_match_matches__match_id__get"];
+    /** Replace Match */
+    put: operations["replace_match_matches__match_id__put"];
+    post?: never;
+    /** Delete Match */
+    delete: operations["delete_match_matches__match_id__delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/stats/player": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/health": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Health */
-        get: operations["health_health_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    /**
+     * Player Stats
+     * @description Bilans gracza (`player_id`, domyślnie Ty) w podziale na stronę, partnera i rywali.
+     */
+    get: operations["player_stats_stats_player_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/stats/pairs": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    /**
+     * Pairs Stats
+     * @description Bilans każdej pary i jej ustawień (kto po lewej, kto po prawej).
+     */
+    get: operations["pairs_stats_stats_pairs_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/stats/leaderboard": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Leaderboard */
+    get: operations["leaderboard_stats_leaderboard_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/health": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Health */
+    get: operations["health_health_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: {
-        /**
-         * AnalysisJobStatus
-         * @enum {string}
-         */
-        AnalysisJobStatus: "queued" | "submitted" | "processing" | "completed" | "failed" | "canceled";
-        /** AnalysisOut */
-        AnalysisOut: {
-            status: components["schemas"]["AnalysisJobStatus"];
-            /** Provider */
-            provider: string;
-            /** Error */
-            error: string | null;
-            /** Completed At */
-            completed_at: string | null;
-            /** Highlights */
-            highlights: components["schemas"]["HighlightOut"][];
-            /** Stats */
-            stats: {
-                [key: string]: unknown;
-            } | null;
-        };
-        /** HTTPValidationError */
-        HTTPValidationError: {
-            /** Detail */
-            detail?: components["schemas"]["ValidationError"][];
-        };
-        /** HighlightOut */
-        HighlightOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Start Ms */
-            start_ms: number;
-            /** End Ms */
-            end_ms: number;
-            /** Type */
-            type: string;
-            /** Score */
-            score: number | null;
-            /** Is Favorite */
-            is_favorite: boolean;
-        };
-        /** NoteCreate */
-        NoteCreate: {
-            /** Body */
-            body: string;
-            /** Position Ms */
-            position_ms?: number | null;
-        };
-        /** NoteOut */
-        NoteOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /**
-             * Video Id
-             * Format: uuid
-             */
-            video_id: string;
-            /** Position Ms */
-            position_ms: number | null;
-            /** Body */
-            body: string;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
-        };
-        /**
-         * NoteUpdate
-         * @description Częściowa zmiana. `position_ms: null` odpina notatkę od momentu w filmie.
-         */
-        NoteUpdate: {
-            /** Body */
-            body?: string | null;
-            /** Position Ms */
-            position_ms?: number | null;
-        };
-        /** PartIn */
-        PartIn: {
-            /** Part Number */
-            part_number: number;
-            /** Etag */
-            etag: string;
-        };
-        /** QuotaOut */
-        QuotaOut: {
-            /** Used Bytes */
-            used_bytes: number;
-            /** Quota Bytes */
-            quota_bytes: number;
-            /**
-             * Max File Bytes
-             * @default 10737418240
-             */
-            max_file_bytes: number;
-        };
-        /** UploadComplete */
-        UploadComplete: {
-            /** Parts */
-            parts: components["schemas"]["PartIn"][];
-        };
-        /** UploadCreate */
-        UploadCreate: {
-            /** Filename */
-            filename: string;
-            /** Content Type */
-            content_type: string;
-            /** Size Bytes */
-            size_bytes: number;
-            /** Title */
-            title?: string | null;
-        };
-        /** UploadOut */
-        UploadOut: {
-            /**
-             * Video Id
-             * Format: uuid
-             */
-            video_id: string;
-            /** Part Size Bytes */
-            part_size_bytes: number;
-            /** Part Urls */
-            part_urls: string[];
-            /** Expires In */
-            expires_in: number;
-        };
-        /** ValidationError */
-        ValidationError: {
-            /** Location */
-            loc: (string | number)[];
-            /** Message */
-            msg: string;
-            /** Error Type */
-            type: string;
-            /** Input */
-            input?: unknown;
-            /** Context */
-            ctx?: Record<string, never>;
-        };
-        /** VideoDetail */
-        VideoDetail: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Title */
-            title: string | null;
-            /** Original Name */
-            original_name: string | null;
-            /** Content Type */
-            content_type: string;
-            /** Size Bytes */
-            size_bytes: number;
-            /** Duration Ms */
-            duration_ms: number | null;
-            status: components["schemas"]["VideoStatus"];
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Notes Count */
-            notes_count: number;
-            analysis_status: components["schemas"]["AnalysisJobStatus"] | null;
-            /** Playback Url */
-            playback_url: string | null;
-            /** Playback Expires In */
-            playback_expires_in: number | null;
-            analysis: components["schemas"]["AnalysisOut"] | null;
-            /** Notes */
-            notes: components["schemas"]["NoteOut"][];
-        };
-        /** VideoOut */
-        VideoOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Title */
-            title: string | null;
-            /** Original Name */
-            original_name: string | null;
-            /** Content Type */
-            content_type: string;
-            /** Size Bytes */
-            size_bytes: number;
-            /** Duration Ms */
-            duration_ms: number | null;
-            status: components["schemas"]["VideoStatus"];
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Notes Count */
-            notes_count: number;
-            analysis_status: components["schemas"]["AnalysisJobStatus"] | null;
-        };
-        /**
-         * VideoStatus
-         * @enum {string}
-         */
-        VideoStatus: "uploading" | "uploaded" | "failed" | "deleted";
-        /** VideoUpdate */
-        VideoUpdate: {
-            /** Title */
-            title?: string | null;
-        };
+  schemas: {
+    /**
+     * CourtSide
+     * @enum {string}
+     */
+    CourtSide: "left" | "right";
+    /** HTTPValidationError */
+    HTTPValidationError: {
+      /** Detail */
+      detail?: components["schemas"]["ValidationError"][];
     };
-    responses: never;
-    parameters: never;
-    requestBodies: never;
-    headers: never;
-    pathItems: never;
+    /** LeaderboardOut */
+    LeaderboardOut: {
+      /** Min Sample */
+      min_sample: number;
+      /** Rows */
+      rows: components["schemas"]["LeaderboardRowOut"][];
+    };
+    /** LeaderboardRowOut */
+    LeaderboardRowOut: {
+      player: components["schemas"]["PlayerRefOut"];
+      record: components["schemas"]["RecordOut"];
+    };
+    /** MatchIn */
+    MatchIn: {
+      /**
+       * Id
+       * @description Opcjonalne ID od klienta: powtórzony POST nie tworzy duplikatu.
+       */
+      id?: string | null;
+      /** Tournament Id */
+      tournament_id?: string | null;
+      /**
+       * Played At
+       * Format: date-time
+       */
+      played_at: string;
+      scoring: components["schemas"]["MatchScoring"];
+      /** Sets */
+      sets?: components["schemas"]["SetScore"][] | null;
+      /** Points A */
+      points_a?: number | null;
+      /** Points B */
+      points_b?: number | null;
+      /** Round No */
+      round_no?: number | null;
+      /** Location */
+      location?: string | null;
+      /** Notes */
+      notes?: string | null;
+      /** Players */
+      players: components["schemas"]["MatchPlayerIn"][];
+    };
+    /** MatchOut */
+    MatchOut: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Tournament Id */
+      tournament_id: string | null;
+      /**
+       * Played At
+       * Format: date-time
+       */
+      played_at: string;
+      scoring: components["schemas"]["MatchScoring"];
+      /** Sets */
+      sets: components["schemas"]["SetScore"][] | null;
+      /** Points A */
+      points_a: number | null;
+      /** Points B */
+      points_b: number | null;
+      /** Round No */
+      round_no: number | null;
+      /** Location */
+      location: string | null;
+      /** Notes */
+      notes: string | null;
+      /** Players */
+      players: components["schemas"]["MatchPlayerOut"][];
+      /** @description Zwycięska drużyna wyliczona z wyniku; null = remis. */
+      winner: components["schemas"]["Team"] | null;
+    };
+    /** MatchPlayerIn */
+    MatchPlayerIn: {
+      /**
+       * Player Id
+       * Format: uuid
+       */
+      player_id: string;
+      team: components["schemas"]["Team"];
+      /** @description Strona kortu; null = nie wiadomo. */
+      side?: components["schemas"]["CourtSide"] | null;
+    };
+    /** MatchPlayerOut */
+    MatchPlayerOut: {
+      /**
+       * Player Id
+       * Format: uuid
+       */
+      player_id: string;
+      team: components["schemas"]["Team"];
+      side: components["schemas"]["CourtSide"] | null;
+    };
+    /**
+     * MatchScoring
+     * @enum {string}
+     */
+    MatchScoring: "sets" | "points";
+    /** OpponentOut */
+    OpponentOut: {
+      opponent: components["schemas"]["PlayerRefOut"];
+      record: components["schemas"]["RecordOut"];
+    };
+    /** OpponentPairOut */
+    OpponentPairOut: {
+      /** Opponents */
+      opponents: components["schemas"]["PlayerRefOut"][];
+      record: components["schemas"]["RecordOut"];
+    };
+    /** PairArrangementOut */
+    PairArrangementOut: {
+      left: components["schemas"]["PlayerRefOut"] | null;
+      right: components["schemas"]["PlayerRefOut"] | null;
+      record: components["schemas"]["RecordOut"];
+    };
+    /** PairOut */
+    PairOut: {
+      /** Players */
+      players: components["schemas"]["PlayerRefOut"][];
+      record: components["schemas"]["RecordOut"];
+      /**
+       * Arrangements
+       * @description Bilans wg ustawienia (kto po lewej).
+       */
+      arrangements: components["schemas"]["PairArrangementOut"][];
+    };
+    /** PairsOut */
+    PairsOut: {
+      /** Min Sample */
+      min_sample: number;
+      /** Pairs */
+      pairs: components["schemas"]["PairOut"][];
+    };
+    /** PartnerOut */
+    PartnerOut: {
+      partner: components["schemas"]["PlayerRefOut"];
+      record: components["schemas"]["RecordOut"];
+    };
+    /** PartnerSideOut */
+    PartnerSideOut: {
+      partner: components["schemas"]["PlayerRefOut"];
+      /** @description Strona badanego gracza (partner stał po drugiej). */
+      side: components["schemas"]["CourtSide"] | null;
+      record: components["schemas"]["RecordOut"];
+    };
+    /** PlayerIn */
+    PlayerIn: {
+      /** Name */
+      name: string;
+    };
+    /** PlayerOut */
+    PlayerOut: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Name */
+      name: string;
+      /** Is Self */
+      is_self: boolean;
+    };
+    /** PlayerRefOut */
+    PlayerRefOut: {
+      /**
+       * Player Id
+       * Format: uuid
+       */
+      player_id: string;
+      /** Name */
+      name: string;
+    };
+    /** PlayerStatsOut */
+    PlayerStatsOut: {
+      player: components["schemas"]["PlayerRefOut"];
+      /** Min Sample */
+      min_sample: number;
+      overall: components["schemas"]["RecordOut"];
+      /** By Side */
+      by_side: components["schemas"]["SideOut"][];
+      /** By Partner */
+      by_partner: components["schemas"]["PartnerOut"][];
+      /** By Partner And Side */
+      by_partner_and_side: components["schemas"]["PartnerSideOut"][];
+      /** By Opponent */
+      by_opponent: components["schemas"]["OpponentOut"][];
+      /** By Opponent Pair */
+      by_opponent_pair: components["schemas"]["OpponentPairOut"][];
+    };
+    /**
+     * RecordOut
+     * @description Bilans policzony wprost z zapisanych meczów. Remis nie jest wygraną.
+     */
+    RecordOut: {
+      /** Matches */
+      matches: number;
+      /** Wins */
+      wins: number;
+      /** Draws */
+      draws: number;
+      /** Losses */
+      losses: number;
+      /**
+       * Win Rate
+       * @description wins / matches; null gdy brak meczów.
+       */
+      win_rate: number | null;
+      /**
+       * Win Rate Ci95 Low
+       * @description Dolna granica 95% przedziału Wilsona.
+       */
+      win_rate_ci95_low: number | null;
+      /**
+       * Win Rate Ci95 High
+       * @description Górna granica 95% przedziału Wilsona.
+       */
+      win_rate_ci95_high: number | null;
+      /**
+       * Low Sample
+       * @description Mniej meczów niż min_sample: wnioski mogą być przypadkowe.
+       */
+      low_sample: boolean;
+      /** Sets For */
+      sets_for: number;
+      /** Sets Against */
+      sets_against: number;
+      /** Games For */
+      games_for: number;
+      /** Games Against */
+      games_against: number;
+      /** Points For */
+      points_for: number;
+      /** Points Against */
+      points_against: number;
+    };
+    /** SetScore */
+    SetScore: {
+      /** A */
+      a: number;
+      /** B */
+      b: number;
+    };
+    /** SideOut */
+    SideOut: {
+      side: components["schemas"]["CourtSide"] | null;
+      record: components["schemas"]["RecordOut"];
+    };
+    /** StandingOut */
+    StandingOut: {
+      player: components["schemas"]["PlayerRefOut"];
+      record: components["schemas"]["RecordOut"];
+    };
+    /**
+     * Team
+     * @enum {string}
+     */
+    Team: "a" | "b";
+    /** TournamentDetailOut */
+    TournamentDetailOut: {
+      tournament: components["schemas"]["TournamentOut"];
+      /** Matches */
+      matches: components["schemas"]["MatchOut"][];
+      /**
+       * Standings
+       * @description Ranking: suma punktów (americano) lub wygrane, potem bilans gemów/punktów.
+       */
+      standings: components["schemas"]["StandingOut"][];
+    };
+    /**
+     * TournamentFormat
+     * @enum {string}
+     */
+    TournamentFormat: "americano" | "mexicano" | "other";
+    /** TournamentIn */
+    TournamentIn: {
+      /**
+       * Id
+       * @description Opcjonalne ID od klienta: powtórzony POST nie tworzy duplikatu.
+       */
+      id?: string | null;
+      /** Name */
+      name: string;
+      format: components["schemas"]["TournamentFormat"];
+      /**
+       * Played At
+       * Format: date-time
+       */
+      played_at: string;
+      /** Location */
+      location?: string | null;
+      /** Points Per Match */
+      points_per_match?: number | null;
+      /** Notes */
+      notes?: string | null;
+    };
+    /** TournamentOut */
+    TournamentOut: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Name */
+      name: string;
+      format: components["schemas"]["TournamentFormat"];
+      /**
+       * Played At
+       * Format: date-time
+       */
+      played_at: string;
+      /** Location */
+      location: string | null;
+      /** Points Per Match */
+      points_per_match: number | null;
+      /** Notes */
+      notes: string | null;
+    };
+    /** ValidationError */
+    ValidationError: {
+      /** Location */
+      loc: (string | number)[];
+      /** Message */
+      msg: string;
+      /** Error Type */
+      type: string;
+      /** Input */
+      input?: unknown;
+      /** Context */
+      ctx?: Record<string, never>;
+    };
+  };
+  responses: never;
+  parameters: never;
+  requestBodies: never;
+  headers: never;
+  pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    get_quota_videos_quota_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["QuotaOut"];
-                };
-            };
-        };
+  analysis_webhook_webhooks_analysis__provider_name__post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        provider_name: string;
+      };
+      cookie?: never;
     };
-    list_videos_videos_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
         };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["VideoOut"][];
-                };
-            };
+        content: {
+          "application/json": {
+            [key: string]: boolean;
+          };
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
-    create_upload_videos_uploads_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UploadCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UploadOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
+  };
+  list_players_players_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    complete_upload_videos__video_id__complete_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                video_id: string;
-            };
-            cookie?: never;
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UploadComplete"];
-            };
+        content: {
+          "application/json": components["schemas"]["PlayerOut"][];
         };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["VideoOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
+      };
     };
-    get_video_videos__video_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                video_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["VideoDetail"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
+  };
+  create_player_players_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    delete_video_videos__video_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                video_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PlayerIn"];
+      };
     };
-    update_video_videos__video_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                video_id: string;
-            };
-            cookie?: never;
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["VideoUpdate"];
-            };
+        content: {
+          "application/json": components["schemas"]["PlayerOut"];
         };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["VideoOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
         };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
-    create_note_videos__video_id__notes_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                video_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["NoteCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NoteOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
+  };
+  delete_player_players__player_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        player_id: string;
+      };
+      cookie?: never;
     };
-    delete_note_videos__video_id__notes__note_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                video_id: string;
-                note_id: string;
-            };
-            cookie?: never;
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
         };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
         };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
-    update_note_videos__video_id__notes__note_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                video_id: string;
-                note_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["NoteUpdate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NoteOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
+  };
+  rename_player_players__player_id__patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        player_id: string;
+      };
+      cookie?: never;
     };
-    analysis_webhook_webhooks_analysis__provider_name__post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                provider_name: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: boolean;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PlayerIn"];
+      };
     };
-    health_health_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
         };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: string;
-                    };
-                };
-            };
+        content: {
+          "application/json": components["schemas"]["PlayerOut"];
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
+  };
+  list_tournaments_tournaments_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TournamentOut"][];
+        };
+      };
+    };
+  };
+  create_tournament_tournaments_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TournamentIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TournamentOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_tournament_tournaments__tournament_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        tournament_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TournamentDetailOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  delete_tournament_tournaments__tournament_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        tournament_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_matches_matches_get: {
+    parameters: {
+      query?: {
+        limit?: number;
+        offset?: number;
+        tournament_id?: string | null;
+        player_id?: string | null;
+        scoring?: components["schemas"]["MatchScoring"] | null;
+        /** @description Od (włącznie). */
+        date_from?: string | null;
+        /** @description Do (wyłącznie). */
+        date_to?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["MatchOut"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  create_match_matches_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["MatchIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["MatchOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_match_matches__match_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        match_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["MatchOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  replace_match_matches__match_id__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        match_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["MatchIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["MatchOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  delete_match_matches__match_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        match_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  player_stats_stats_player_get: {
+    parameters: {
+      query?: {
+        tournament_id?: string | null;
+        player_id?: string | null;
+        scoring?: components["schemas"]["MatchScoring"] | null;
+        /** @description Od (włącznie). */
+        date_from?: string | null;
+        /** @description Do (wyłącznie). */
+        date_to?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PlayerStatsOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  pairs_stats_stats_pairs_get: {
+    parameters: {
+      query?: {
+        tournament_id?: string | null;
+        player_id?: string | null;
+        scoring?: components["schemas"]["MatchScoring"] | null;
+        /** @description Od (włącznie). */
+        date_from?: string | null;
+        /** @description Do (wyłącznie). */
+        date_to?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PairsOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  leaderboard_stats_leaderboard_get: {
+    parameters: {
+      query?: {
+        tournament_id?: string | null;
+        player_id?: string | null;
+        scoring?: components["schemas"]["MatchScoring"] | null;
+        /** @description Od (włącznie). */
+        date_from?: string | null;
+        /** @description Do (wyłącznie). */
+        date_to?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LeaderboardOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  health_health_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            [key: string]: string;
+          };
+        };
+      };
+    };
+  };
 }

@@ -21,9 +21,10 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 # JSONB w Postgresie, zwykły JSON w SQLite (testy).
 JsonType = JSON().with_variant(JSONB(), "postgresql")
@@ -193,3 +194,103 @@ class WebhookEvent(Base):
     payload: Mapped[dict[str, Any]] = mapped_column(JsonType)
     received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+# --- Wyniki meczów i turniejów (analiza składów) ---
+# Gracze to lista prowadzona przez użytkownika; nie muszą mieć kont w aplikacji.
+
+
+class Player(TimestampMixin, Base):
+    __tablename__ = "players"
+    __table_args__ = (
+        UniqueConstraint("user_id", "name", name="uq_players_user_name"),
+        # Każdy użytkownik ma dokładnie jednego gracza „siebie” (domyślny obiekt statystyk).
+        Index(
+            "uq_players_user_self",
+            "user_id",
+            unique=True,
+            postgresql_where=text("is_self"),
+            sqlite_where=text("is_self"),
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(100))
+    is_self: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class TournamentFormat(enum.StrEnum):
+    AMERICANO = "americano"
+    MEXICANO = "mexicano"
+    OTHER = "other"
+
+
+class Tournament(TimestampMixin, Base):
+    __tablename__ = "tournaments"
+    __table_args__ = (Index("ix_tournaments_user_played", "user_id", "played_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    name: Mapped[str] = mapped_column(String(200))
+    format: Mapped[TournamentFormat] = mapped_column(_enum(TournamentFormat, "tournament_format"))
+    played_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    location: Mapped[str | None] = mapped_column(String(200))
+    points_per_match: Mapped[int | None] = mapped_column(SmallInteger)  # np. 24 lub 32 w americano
+    notes: Mapped[str | None] = mapped_column(Text)
+
+
+class MatchScoring(enum.StrEnum):
+    SETS = "sets"  # klasyczny mecz: sety i gemy
+    POINTS = "points"  # americano/mexicano: punkty w meczu
+
+
+class Match(TimestampMixin, Base):
+    __tablename__ = "matches"
+    __table_args__ = (Index("ix_matches_user_played", "user_id", "played_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    tournament_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("tournaments.id", ondelete="CASCADE"), index=True
+    )
+    played_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    scoring: Mapped[MatchScoring] = mapped_column(_enum(MatchScoring, "match_scoring"))
+    # scoring=sets: [{"a": 6, "b": 4}, ...]; scoring=points: points_a/points_b
+    sets: Mapped[list[dict[str, int]] | None] = mapped_column(JsonType)
+    points_a: Mapped[int | None] = mapped_column(SmallInteger)
+    points_b: Mapped[int | None] = mapped_column(SmallInteger)
+    round_no: Mapped[int | None] = mapped_column(SmallInteger)
+    location: Mapped[str | None] = mapped_column(String(200))
+    notes: Mapped[str | None] = mapped_column(Text)
+
+    players: Mapped[list["MatchPlayer"]] = relationship(
+        back_populates="match", cascade="all, delete-orphan", lazy="selectin"
+    )
+
+
+class Team(enum.StrEnum):
+    A = "a"
+    B = "b"
+
+
+class CourtSide(enum.StrEnum):
+    LEFT = "left"  # lewa strona (rewers dla praworęcznych)
+    RIGHT = "right"  # prawa strona (forhend)
+
+
+class MatchPlayer(Base):
+    __tablename__ = "match_players"
+    # Na jednej stronie kortu w danej drużynie stoi jedna osoba (NULL = strona nieznana).
+    __table_args__ = (UniqueConstraint("match_id", "team", "side", name="uq_match_players_team_side"),)
+
+    match_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("matches.id", ondelete="CASCADE"), primary_key=True
+    )
+    player_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("players.id", ondelete="RESTRICT"), primary_key=True, index=True
+    )
+    team: Mapped[Team] = mapped_column(_enum(Team, "match_team"))
+    side: Mapped[CourtSide | None] = mapped_column(_enum(CourtSide, "court_side"))
+
+    match: Mapped[Match] = relationship(back_populates="players")
