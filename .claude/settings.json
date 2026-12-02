@@ -5,15 +5,22 @@
       "Bash(pnpm typecheck)",
       "Bash(pnpm lint)",
       "Bash(pnpm format)",
-      "Bash(pnpm test)",
-      "Bash(pnpm --filter * test)",
-      "Bash(pnpm --filter * typecheck)",
-      "Bash(pnpm db:generate)",
+      "Bash(pnpm build)",
+      "Bash(uv sync)",
+      "Bash(uv run pytest:*)",
+      "Bash(uv run ruff:*)",
+      "Bash(uv run mypy:*)",
+      "Bash(uv run alembic revision:*)",
+      "Bash(uv run alembic check)",
+      "Bash(uv run alembic current)",
+      "Bash(make test)",
+      "Bash(make lint)",
+      "Bash(make check)",
       "Bash(git status)",
       "Bash(git diff:*)",
       "Bash(git log:*)"
     ],
-    "deny": ["Read(./.env)", "Read(./.env.*)"]
+    "deny": ["Read(**/.env)", "Read(**/.env.*)"]
   },
   "hooks": {
     "PostToolUse": [
@@ -22,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const f=JSON.parse(d).tool_input?.file_path;if(f&&/\\.(ts|tsx|js|mjs|json|css)$/.test(f)){require('child_process').spawnSync('pnpm',['exec','biome','check','--write','--no-errors-on-unmatched',f],{stdio:'inherit'})}})\" || true"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/format_file.py\" || true"
           }
         ]
       }

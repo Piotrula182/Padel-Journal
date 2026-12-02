@@ -1,32 +1,42 @@
 # Architektura
 
-Pełna wersja z uzasadnieniami: dokument „Padel Journal — architektura” (Claude Docs). Tu skrót.
+Dwie aplikacje: backend `apps/api` (FastAPI) i frontend `apps/web` (Next.js, tylko UI).
+Pełna wersja z uzasadnieniami: dokument „Padel Journal — architektura” (Claude Docs).
+
+## Hosting (jak najtaniej)
+
+| Element  | Usługa                                                                           | Koszt na start         |
+| -------- | -------------------------------------------------------------------------------- | ---------------------- |
+| Frontend | Vercel (plan Hobby)                                                              | 0                      |
+| API      | Render free (usypia po bezczynności) albo mały VPS (np. Hetzner, ~4–5 EUR/mies.) | 0 lub ~5 EUR           |
+| Baza     | Neon free                                                                        | 0                      |
+| Wideo    | Cloudflare R2 (10 GB gratis, bez opłat za transfer)                              | 0, potem ~0,015 USD/GB |
 
 ## Upload wideo
 
 Przeglądarka wysyła plik bezpośrednio do R2 (multipart, części po 64 MB, presigned PUT).
-Backend tylko podpisuje URL-e i zapisuje metadane w tabeli `video`.
+API tylko podpisuje URL-e i zapisuje metadane w tabeli `videos`.
 
-1. `POST /api/uploads` → walidacja (typ `video/*`, max 10 GB), rekord `video` (`uploading`),
-   `storage.startMultipartUpload()` → `uploadId` + URL-e części.
+1. `POST /videos/uploads` → walidacja (typ `video/*`, max 10 GB, limit miejsca użytkownika), rekord `videos`
+   (`uploading`), `R2Storage.start_multipart_upload()` → `upload_id` + URL-e części.
 2. Przeglądarka wysyła części równolegle (np. Uppy + AWS S3 multipart), zbiera ETagi.
-3. `POST /api/uploads/{id}/complete` → `storage.completeMultipartUpload()`, status `uploaded`,
-   zdarzenie `video.uploaded` do kolejki.
+3. `POST /videos/{id}/complete` → `complete_multipart_upload()`, status `uploaded`, job analizy.
 
-Odtwarzanie: `storage.presignGet(key)` (ważny ~1 h). Bucket wymaga reguły CORS dla domeny aplikacji
-(metody PUT, GET; nagłówek `ETag` w `ExposeHeaders`).
+Odtwarzanie: `presign_get(key)` (~1 h). Bucket wymaga reguły CORS dla domeny frontendu
+(PUT, GET; `ETag` w `ExposeHeaders`). Koszty przy wielu darmowych użytkownikach: limit miejsca na konto
+i usuwanie oryginałów po analizie (zostają highlighty).
 
 ## Analiza (zewnętrzna usługa)
 
-`analysis_job.status`: `queued → submitted → processing → completed | failed | canceled`.
+`analysis_jobs.status`: `queued → submitted → processing → completed | failed | canceled`.
 
-1. `video.uploaded` → job tworzy `analysis_job`, woła `provider.submit({ videoUrl: presignGet(...), callbackUrl })`.
-2. Usługa woła `POST /api/webhooks/analysis/{provider}` → `verifyWebhook` → zapis `webhook_event`
-   (unikalne `provider + eventId`) → 200 → job.
-3. Job „import wyników”: `fetchResult()` → walidacja Zod → `highlight`, `match_stats` → `completed`.
-4. Fallback: cykliczny job odpytuje `getStatus()` dla zawieszonych jobów.
+1. Po uploadzie job tworzy `analysis_jobs`, woła `provider.submit(SubmitInput(video_url=presign_get(...), callback_url=...))`.
+2. Usługa woła `POST /webhooks/analysis/{provider}` → `verify_webhook` → zapis `webhook_events`
+   (unikalne `provider + event_id`) → 200 → job.
+3. Job „import wyników”: `fetch_result()` → walidacja Pydantic → `highlights`, `match_stats` → `completed`.
+4. Fallback: cykliczny job odpytuje `get_status()` dla zawieszonych jobów.
 
 ## Status
 
-Zrobione: schemat bazy, klient R2, kontrakt analizy z adapterem `mock`, webhook.
-Następne: auth (Better Auth), endpointy uploadu + UI, Inngest i joby analizy, CRUD dziennika.
+Zrobione: modele i pierwsza migracja, klient R2, kontrakt analizy z adapterem `mock`, webhook, CI.
+Następne: logowanie, endpointy uploadu + UI, kolejka jobów i import wyników, CRUD dziennika.
